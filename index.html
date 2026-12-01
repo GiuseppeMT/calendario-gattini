@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b1d22">
+  <meta name="description" content="Un calendario dell'Avvento digitale creato per Alessia.">
+  <title>Il calendario dell’Avvento dei gattini</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <button id="soundToggle" class="round-button" type="button" aria-pressed="false" aria-label="Attiva suono">♫</button>
+    <div class="countdown" aria-live="polite">
+      <span class="eyebrow">NATALE 2026</span>
+      <strong id="countdownText">Caricamento…</strong>
+    </div>
+    <button id="albumToggle" class="round-button" type="button" aria-label="Apri l’album dei ricordi">♡</button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="for">Per Alessia <span aria-hidden="true">♡</span></p>
+      <h1 id="pageTitle">Il calendario dell’Avvento dei gattini</h1>
+      <p class="intro">Una piccola sorpresa al giorno, dal 1° al 24 dicembre.</p>
+
+      <div class="calendar-frame">
+        <div class="calendar-art" role="img" aria-label="Calendario natalizio vintage con ventiquattro pacchetti">
+          <div id="doors" class="doors" aria-label="Caselle del calendario"></div>
+          <button id="todayButton" class="today-hotspot" type="button">Apri la casella di oggi</button>
+        </div>
+      </div>
+
+      <p id="statusHint" class="status-hint" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <dialog id="surpriseDialog" class="paper-dialog" aria-labelledby="surpriseTitle">
+    <button class="dialog-close" type="button" data-close aria-label="Chiudi">×</button>
+    <div id="giftAnimation" class="gift-animation" aria-hidden="true">
+      <span class="gift-lid"></span><span class="gift-box"></span>
+    </div>
+    <div id="surpriseContent" class="surprise-content" hidden>
+      <p id="surpriseKicker" class="eyebrow"></p>
+      <h2 id="surpriseTitle"></h2>
+      <img id="surprisePhoto" class="surprise-photo" alt="Due persone con cappellini di Natale davanti a un tramonto nel deserto" hidden>
+      <div id="surpriseBody" class="surprise-body"></div>
+      <button class="seal-button" type="button" data-close>Conserva nel cuore</button>
+    </div>
+  </dialog>
+
+  <dialog id="albumDialog" class="paper-dialog album-dialog" aria-labelledby="albumTitle">
+    <button class="dialog-close" type="button" data-close-album aria-label="Chiudi">×</button>
+    <p class="eyebrow">LE CASELLE APERTE</p>
+    <h2 id="albumTitle">Album dei ricordi</h2>
+    <div id="albumGrid" class="album-grid"></div>
+  </dialog>
+
+  <footer>
+    <span>Fatto con amore, carta immaginaria e un numero ragionevole di gattini.</span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

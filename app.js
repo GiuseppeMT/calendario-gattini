@@ -7,9 +7,10 @@ const surprises = [
   { day: 1, title: "Un cioccolatino e un pensiero", body: "Ti ho preparato un secondo calendario da aprire insieme a quello Kinder. Ogni giorno, mentre ti mangi il cioccolatino, apri anche la casella qui. Dentro ci trovi un piccolo pensiero da parte mia.\n\nMiaoo ♡" },
   { day: 2, title: "Pass per coccoline istantanee", body: "Mostrami questo pass quando vuoi e partono subito le coccoline. Se lo stai leggendo con me accanto, puoi riscattarlo adesso. ♡" },
   { day: 3, title: "3 dicembre", body: "AFRICAAAAAA", photo: "assets/africa-natale.png" },
-  { day: 4, title: "Una canzone per te", body: "Inquadra il codice da Spotify per ascoltare la canzone che ho scelto per te. ♡", photo: "assets/spotify-4.jpeg", photoAlt: "Codice Spotify della canzone del 4 dicembre" },
+  { day: 4, title: "Edizione speciale per Alessia", body: "Gattina, oggi sei tu la protagonista di copertina. ♡\n\nTi ho regalato un anno di Vogue in edizione cartacea! Un piccolo appuntamento con la moda, da sfogliare e collezionare per un anno intero.\n\nMiaoo, ti amo!" },
   { day: 5, title: "Un regalo da Spike", body: "Alessia, hai vinto un Brawl Pass! Te lo annuncia Spike in persona. 🌵", photo: "assets/spike-cactus.png", photoAlt: "Spike, il cane, indossa un costume verde da cactus" },
-  ...Array.from({ length: 18 }, (_, i) => ({ day: i + 6, title: `Sorpresa del ${i + 6} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
+  { day: 6, title: "Una canzone per te", body: "Inquadra il codice da Spotify per ascoltare la canzone che ho scelto per te. ♡", photo: "assets/spotify-4.jpeg", photoAlt: "Codice Spotify della canzone del 6 dicembre" },
+  ...Array.from({ length: 17 }, (_, i) => ({ day: i + 7, title: `Sorpresa del ${i + 7} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
   { day: 24, title: "Il regalo più bello", body: "Siamo arrivati alla vigilia. Questa è la casella finale: qui potrai inserire una lettera speciale, un video o l’indizio per il regalo vero.\n\nContenuto provvisorio, pronto per diventare il vostro finale. ♡", finale: true }
 ];
 

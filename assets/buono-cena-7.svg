@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="460" viewBox="0 0 720 460" role="img" aria-labelledby="title desc">
+<title id="title">Buono per una cena romantica per due</title><desc id="desc">Biglietto regalo color pergamena e borgogna con due gattini e un cuore.</desc>
+<defs><pattern id="paper" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M1 1h.7M5 6h.6" stroke="#a78b63" stroke-width=".5" opacity=".22"/></pattern></defs>
+<rect width="720" height="460" rx="14" fill="#6b282c"/>
+<rect x="13" y="13" width="694" height="434" rx="9" fill="#f3e5c9"/>
+<rect x="13" y="13" width="694" height="434" rx="9" fill="url(#paper)"/>
+<rect x="26" y="26" width="668" height="408" rx="6" fill="none" stroke="#9e7447" stroke-width="1.4"/>
+<rect x="33" y="33" width="654" height="394" rx="4" fill="none" stroke="#9e7447" stroke-width=".7"/>
+<g fill="none" stroke="#344b38" stroke-width="2" stroke-linecap="round">
+<path d="M49 85q9-22 35-31M54 76l1-15m7 7 11 2m-5-7 2-11m7 6 11 1M671 85q-9-22-35-31M666 76l-1-15m-7 7-11 2m5-7-2-11m-7 6-11 1"/>
+</g>
+<g fill="#80353a"><circle cx="53" cy="86" r="3"/><circle cx="61" cy="83" r="3"/><circle cx="667" cy="86" r="3"/><circle cx="659" cy="83" r="3"/></g>
+<g fill="none" stroke="#753239" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M282 115q-7-19-2-37l18 11q12-5 24 0l17-11q5 18-2 37q-8 12-27 12t-28-12zM381 115q-7-19-2-37l18 11q12-5 24 0l17-11q5 18-2 37q-8 12-27 12t-28-12z"/>
+<path d="M297 108h2m22 0h2m-14 6 1 1 2-1m84-6h2m22 0h2m-14 6 1 1 2-1M275 109l-12-3m12 10-12 3m78-10 12-3m-12 10 12 3m22-10-12-3m12 10-12 3m78-10 12-3m-12 10 12 3"/>
+<path d="M360 89c-18-10-8-24 0-13 8-11 18 3 0 13z" fill="#a24b4c" stroke="none"/>
+</g>
+<text x="360" y="163" text-anchor="middle" fill="#6b282c" font-family="Georgia,serif" font-size="17" letter-spacing="4">BUONO REGALO · PER DUE</text>
+<text x="360" y="224" text-anchor="middle" fill="#6b282c" font-family="Georgia,serif" font-size="48" font-style="italic">Una cena romantica</text>
+<text x="360" y="262" text-anchor="middle" fill="#344b38" font-family="Georgia,serif" font-size="24">Fuori, solo noi due.</text>
+<path d="M72 291H648" stroke="#9e7447" stroke-dasharray="4 5"/>
+<circle cx="13" cy="291" r="12" fill="#6b282c"/><circle cx="707" cy="291" r="12" fill="#6b282c"/>
+<text x="360" y="330" text-anchor="middle" fill="#6b282c" font-family="Georgia,serif" font-size="21">Valido per una serata a scelta</text>
+<text x="360" y="361" text-anchor="middle" fill="#344b38" font-family="Georgia,serif" font-size="17" font-style="italic">Da riscattare con un miao</text>
+<text x="360" y="405" text-anchor="middle" fill="#6b282c" font-family="Georgia,serif" font-size="14" letter-spacing="2">PER ALESSIA · 7 DICEMBRE 2026</text>
+</svg>

@@ -78,3 +78,26 @@ h1 { position:absolute; overflow:hidden; width:1px; height:1px; margin:-1px; cli
 footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center; color:#bba98e; font-size:.9rem; }
 @media (max-width:520px){ .calendar-frame{padding:.4rem}.topbar{padding-top:max(.75rem,env(safe-area-inset-top))} }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#snow{display:none} }
+
+
+/* Quiz dei gattini — 8 dicembre */
+.kitty-quiz{position:relative;text-align:center;padding:clamp(.65rem,3vw,1.3rem);background:#f3e5c9;border:1px solid #aa8555;border-radius:.35rem;color:#6b282c;white-space:normal;line-height:1.45}
+.kitty-emblem{font-size:1.8rem;line-height:1.35;margin-bottom:.75rem}
+.kitty-progress{display:flex;gap:.3rem;margin:.5rem 0 .65rem}
+.kitty-progress span{height:5px;border-radius:20px;flex:1;background:#d8c6a7}
+.kitty-progress span.filled{background:#753239}
+.kitty-kicker{font:700 .72rem/1.35 system-ui,sans-serif;letter-spacing:.13em;color:#79553b;margin:.5rem 0}
+.kitty-question{font-size:clamp(1.15rem,4.5vw,1.5rem);font-weight:normal;margin:.6rem 0 1rem}
+.kitty-option,.kitty-next{display:block;width:100%;padding:.75rem .65rem;min-height:44px;margin:.45rem 0;border:1px solid #bca17c;border-radius:.35rem;font:inherit;line-height:1.35;text-align:center;color:#6b282c;background:#fff5e2;cursor:pointer}
+.kitty-option:focus-visible,.kitty-next:focus-visible{outline:2px solid #6b282c;outline-offset:2px}
+.kitty-option:disabled{opacity:1;cursor:default}
+.kitty-option.correct{background:#d1dfc9;border-color:#587450;color:#29492d}
+.kitty-option.incorrect{background:#eac8bd;border-color:#a64e4a}
+.kitty-feedback{font-size:.92rem;margin:.75rem 0;color:#6b282c}
+.kitty-next{background:#6b282c;color:#fff4dc;border-color:#6b282c;margin-top:.85rem}
+.kitty-certificate{padding:1rem .7rem;border:3px double #aa8555;background:#f8ecd5}
+.kitty-certificate h3{margin:.5rem 0;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:normal;font-style:italic;line-height:1.15}
+.kitty-recipient{font-style:italic;color:#344b38}
+.kitty-score{font-size:2rem;margin:.4rem 0;color:#6b282c}
+.kitty-stamp{display:grid;place-items:center;width:3rem;height:3rem;margin:.8rem auto .3rem;border:2px solid #6b282c;border-radius:50%;font-size:1.35rem;transform:rotate(-12deg)}
+.kitty-signature{font-style:italic;color:#6b282c;font-size:.95rem;margin:.5rem 0}

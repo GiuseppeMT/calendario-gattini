@@ -11,7 +11,8 @@ const surprises = [
   { day: 5, title: "Una canzone per te", body: "Inquadra il codice da Spotify per ascoltare la canzone che ho scelto per te. ♡", photo: "assets/spotify-4.jpeg", photoAlt: "Codice Spotify della canzone del 5 dicembre" },
   { day: 6, title: "Un regalo da Spike", body: "Alessia, hai vinto un Brawl Pass! Te lo annuncia Spike in persona. 🌵", photo: "assets/spike-cactus.png", photoAlt: "Spike, il cane, indossa un costume verde da cactus" },
   { day: 7, title: "Una cena per due", body: "Miao miao, hai vinto una cena romantica fuori con il tuo gattino. Quando vuoi, offro io! ♡", photo: "assets/buono-cena-7.svg", photoAlt: "Buono per una cena romantica per due, valido per una serata a scelta" },
-  ...Array.from({ length: 16 }, (_, i) => ({ day: i + 8, title: `Sorpresa del ${i + 8} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
+  { day: 8, title: "Quanto conosci il tuo gattino?", body: "", quiz: true },
+  ...Array.from({ length: 15 }, (_, i) => ({ day: i + 9, title: `Sorpresa del ${i + 9} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
   { day: 24, title: "Il regalo più bello", body: "Siamo arrivati alla vigilia. Questa è la casella finale: qui potrai inserire una lettera speciale, un video o l’indizio per il regalo vero.\n\nContenuto provvisorio, pronto per diventare il vostro finale. ♡", finale: true }
 ];
 
@@ -72,6 +73,52 @@ document.querySelector("#todayButton").addEventListener("click", () => {
   else document.querySelector("#statusHint").textContent = "La prima casella si aprirà il 1° dicembre 2026.";
 });
 
+function renderGattiniQuiz(host, doc = document) {
+  const questions = [
+    {q:"Qual è l’habitat naturale dei gattini?", a:["Il divano sotto una coperta","Il deserto africano","Ovunque, purché insieme"], correct:2},
+    {q:"Qual è la principale fonte di energia dei gattini?", a:["Le coccoline","La fotosintesi","Il caffè"], correct:0},
+    {q:"Qual è il prossimo viaggio dei gattini?", a:["Islanda","Madeira","Giappone"], correct:1},
+    {q:"Qual è il verso ufficiale dei gattini?", a:["Bau","Miao miao","Buongiorno"], correct:1},
+    {q:"Quanto ti ama il tuo gattino?", a:["Abbastanza","Tantissimo","Più di quanto sia scientificamente misurabile"], correct:2}
+  ];
+  let n=0, score=0, selected=-1;
+  function make(tag, cls, value) {
+    const e=doc.createElement(tag); if(cls) e.className=cls; if(value!==undefined) e.textContent=value; return e;
+  }
+  function button(label, cls, action) {
+    const b=make("button",cls,label); b.type="button"; b.addEventListener("click",action); return b;
+  }
+  function paint() {
+    const panel=make("section","kitty-quiz");
+    panel.append(make("div","kitty-emblem","🐈‍⬛ ♡ 🐈"));
+    if(n===questions.length){
+      const cert=make("div","kitty-certificate");
+      cert.append(make("p","kitty-kicker","DIPLOMA UFFICIALE"),make("h3","","Gattina qualificata"),make("p","kitty-recipient","Conferito ad Alessia"),make("p","kitty-score",score+"/5"),make("p","","Hai vinto un bacio, 100 coccoline e un gattino a tempo indeterminato."),make("div","kitty-stamp","🐾"),make("p","kitty-signature","Firmato: il tuo gattino ♡"));
+      panel.append(cert,button("Rigioca","kitty-next",()=>{n=0;score=0;selected=-1;paint();}));
+    } else {
+      const current=questions[n];
+      const progress=make("div","kitty-progress");
+      progress.setAttribute("aria-label","Domanda "+(n+1)+" di "+questions.length);
+      questions.forEach((_,i)=>progress.append(make("span",i<=n?"filled":"")));
+      const question=make("h3","kitty-question",current.q);
+      panel.append(progress,make("p","kitty-kicker","DOMANDA "+(n+1)+" DI "+questions.length),question);
+      current.a.forEach((answer,i)=>{
+        const state=selected===i?(i===current.correct?" correct":" incorrect"):(selected!==-1&&i===current.correct?" correct":"");
+        const b=button(answer,"kitty-option"+state,()=>{if(selected!==-1)return; selected=i;if(i===current.correct)score++;paint();});
+        b.disabled=selected!==-1;
+        panel.append(b);
+      });
+      if(selected!==-1){
+        const feedback=make("p","kitty-feedback",selected===current.correct?"Miaooo! Risposta corretta!":"Miao? Il gattino è perplesso.");
+        feedback.setAttribute("role","status");
+        panel.append(feedback,button(n===questions.length-1?"Scopri il premio":"Prossima domanda","kitty-next",()=>{n++;selected=-1;paint();}));
+      }
+    }
+    host.replaceChildren(panel);
+  }
+  paint();
+}
+
 function openSurprise(day) {
   const item = surprises.find(x => x.day === day);
   if (!item || !isUnlocked(day)) return;
@@ -80,6 +127,7 @@ function openSurprise(day) {
   document.querySelector("#surpriseKicker").textContent = `GIORNO ${day} · DICEMBRE 2026`;
   document.querySelector("#surpriseTitle").textContent = item.title;
   document.querySelector("#surpriseBody").textContent = item.body;
+  if (item.quiz) renderGattiniQuiz(document.querySelector("#surpriseBody"));
   const photo = document.querySelector("#surprisePhoto");
   photo.hidden = !item.photo;
   photo.alt = item.photoAlt || "Due persone con cappellini di Natale davanti a un tramonto nel deserto";

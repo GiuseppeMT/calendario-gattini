@@ -123,29 +123,66 @@ function renderGattiniQuiz(host, doc = document) {
 function renderWrappedCover(host,coverSrc,doc=document) {
   const panel=doc.createElement("section"); panel.className="cover-gift";
   const stage=doc.createElement("div"); stage.className="cover-stage";
-  const img=doc.createElement("img");img.className="cover-magazine";img.src=coverSrc;img.alt="Copertina illustrata di The New Yorker del 9 dicembre 2026 con due persone sedute e due gatti davanti allo skyline di New York.";img.setAttribute("aria-hidden","true");img.draggable=false;
+  const img=doc.createElement("img");img.className="cover-magazine";img.src="assets/new-yorker-9-hd.png";img.alt="Copertina illustrata di The New Yorker del 9 dicembre 2026 con due persone sedute e due gatti davanti allo skyline di New York.";img.setAttribute("aria-hidden","true");img.draggable=false;
   const wrap=doc.createElement("button");wrap.type="button";wrap.className="cover-wrap";wrap.setAttribute("aria-label","Scarta il regalo");wrap.setAttribute("aria-describedby","wrapHint");
   for(const name of ["cover-paper left","cover-paper right","cover-ribbon vertical","cover-ribbon horizontal","cover-bow"]) {
     const piece=doc.createElement("span");piece.className=name;piece.setAttribute("aria-hidden","true");wrap.append(piece);
   }
-  const hint=doc.createElement("p");hint.id="wrapHint";hint.className="cover-hint";hint.textContent="Tocca o trascina per scartare";
+  const hint=doc.createElement("p");hint.id="wrapHint";hint.className="cover-hint";hint.textContent="Tocca o trascina la carta, un pezzo alla volta";
   const status=doc.createElement("span");status.className="cover-sr";status.setAttribute("role","status");
   stage.append(img,wrap);panel.append(stage,hint,status);host.replaceChildren(panel);
-  let progress=0,start=null,done=false,swiped=false,ready=img.complete&&img.naturalWidth>0;
-  wrap.disabled=!ready;
-  img.addEventListener("load",()=>{ready=true;wrap.disabled=false;});
-  img.addEventListener("error",()=>{if(done)return;hint.textContent="La copertina non si è caricata. Riapri la casella per riprovare.";wrap.disabled=true;});
-  function move(value){progress=Math.max(0,Math.min(1,value));wrap.style.setProperty("--tear",String(progress));}
+  const steps=5;
+  let completed=0, start=null, done=false, suppressClick=false, ready=false, usingFallback=false;
+  wrap.disabled=true;
+  function refreshReady(){ready=img.complete&&img.naturalWidth>0;wrap.disabled=!ready;}
+  img.addEventListener("load",()=>{refreshReady();});
+  img.addEventListener("error",()=>{
+    if(!usingFallback){usingFallback=true;img.src=coverSrc;refreshReady();return;}
+    hint.textContent="La copertina non si è caricata. Riapri la casella per riprovare.";wrap.disabled=true;
+  });
+  refreshReady();
+  function move(value){wrap.style.setProperty("--tear",String(Math.max(0,Math.min(1,value))));}
   function reveal(){
     if(done||!ready)return; done=true;wrap.classList.remove("dragging");wrap.classList.add("unwrapped");move(1);hint.hidden=true;img.removeAttribute("aria-hidden");status.textContent="Regalo scartato.";
     const finish=()=>{wrap.hidden=true;};
     if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)finish();else setTimeout(finish,850);
   }
-  wrap.addEventListener("pointerdown",e=>{if(done||!ready||e.button!==0)return;start={x:e.clientX,y:e.clientY};swiped=false;wrap.classList.add("dragging");wrap.setPointerCapture?.(e.pointerId);});
-  wrap.addEventListener("pointermove",e=>{if(!start||done)return;const distance=Math.hypot(e.clientX-start.x,e.clientY-start.y);if(distance>8)swiped=true;move(distance/Math.max(70,stage.clientWidth*.55));if(progress>=.92){start=null;reveal();}});
-  wrap.addEventListener("pointerup",()=>{if(!start||done)return;start=null;wrap.classList.remove("dragging");if(swiped&&progress>.25)reveal();else move(0);});
-  wrap.addEventListener("pointercancel",()=>{start=null;wrap.classList.remove("dragging");if(!done)move(0);});
-  wrap.addEventListener("click",e=>{if(done)return;if(swiped&&e.detail!==0){swiped=false;return;}reveal();});
+  function advance(){
+    if(done||!ready)return;
+    completed=Math.min(steps,completed+1);
+    move(completed/steps);
+    if(completed===steps){reveal();return;}
+    const remaining=steps-completed;
+    hint.textContent=remaining===1?"Ultimo pezzetto!":"Continua a scartare · "+remaining+" pezzi rimasti";
+    wrap.setAttribute("aria-label","Scarta il regalo: "+remaining+" passaggi rimasti");
+    status.textContent=completed+" di "+steps+" passaggi completati.";
+  }
+  wrap.addEventListener("pointerdown",e=>{
+    if(done||!ready||e.button!==0||start)return;
+    suppressClick=false;
+    start={x:e.clientX,y:e.clientY,id:e.pointerId,distance:0};
+    wrap.classList.add("dragging");wrap.setPointerCapture?.(e.pointerId);
+  });
+  wrap.addEventListener("pointermove",e=>{
+    if(!start||start.id!==e.pointerId||done)return;
+    start.distance=Math.max(start.distance,Math.hypot(e.clientX-start.x,e.clientY-start.y));
+    const partial=Math.min(.92,start.distance/Math.max(28,stage.clientWidth*.17));
+    move((completed+partial)/steps);
+  });
+  wrap.addEventListener("pointerup",e=>{
+    if(!start||start.id!==e.pointerId||done)return;
+    const distance=Math.max(start.distance,Math.hypot(e.clientX-start.x,e.clientY-start.y));
+    start=null;wrap.classList.remove("dragging");
+    if(distance>=18){suppressClick=true;advance();}
+    else if(distance>5){suppressClick=true;move(completed/steps);}
+    else move(completed/steps);
+  });
+  wrap.addEventListener("pointercancel",()=>{start=null;wrap.classList.remove("dragging");suppressClick=true;if(!done)move(completed/steps);});
+  wrap.addEventListener("click",e=>{
+    if(done||!ready)return;
+    if(suppressClick&&e.detail!==0){suppressClick=false;return;}
+    advance();
+  });
 }
 
 function openSurprise(day) {

@@ -101,3 +101,28 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 .kitty-score{font-size:2rem;margin:.4rem 0;color:#6b282c}
 .kitty-stamp{display:grid;place-items:center;width:3rem;height:3rem;margin:.8rem auto .3rem;border:2px solid #6b282c;border-radius:50%;font-size:1.35rem;transform:rotate(-12deg)}
 .kitty-signature{font-style:italic;color:#6b282c;font-size:.95rem;margin:.5rem 0}
+
+
+/* 9 dicembre — pacchetto da scartare */
+.cover-gift{position:relative;text-align:center;white-space:normal;line-height:1.35}
+.cover-stage{position:relative;isolation:isolate;width:min(100%,360px,calc(62vh * .724));margin:.4rem auto 0;aspect-ratio:360/497;overflow:hidden;border-radius:3px;box-shadow:0 .45rem 1.25rem #34231d66;background:#6c272b}
+.cover-magazine{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.cover-wrap{--tear:0;position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;overflow:hidden;touch-action:none;cursor:grab;isolation:isolate}
+.cover-wrap:disabled{cursor:wait}
+.cover-wrap:focus-visible{outline:3px solid #e8c99a;outline-offset:-5px}
+.cover-wrap.dragging{cursor:grabbing}
+.cover-paper{position:absolute;top:-.5%;bottom:-.5%;width:54%;z-index:1;transform-origin:center;transition:transform .75s cubic-bezier(.2,.7,.2,1);background-color:#792e34;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23dbc29a' stroke-width='1.1' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M18 7v24M6 19h24M9 10l18 18M27 10L9 28M18 7l-4 4m4-4 4 4M6 19l4-4m-4 4 4 4M18 31l-4-4m4 4 4-4M30 19l-4-4m4 4-4 4M55 68q10-21 25-27m-20 19-1-8m5 3 8 1m-4-6-1-7m6 2 7 1'/%3E%3Ccircle cx='45' cy='37' r='1'/%3E%3Ccircle cx='32' cy='65' r='1'/%3E%3Ccircle cx='70' cy='13' r='1'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(110deg,#f9e5c70a 0 1px,transparent 1px 5px),linear-gradient(120deg,#6a242c,#87393c 52%,#69262e);box-shadow:inset 0 0 12px #32151866}
+.cover-paper.left{left:-1%;clip-path:polygon(0 0,100% 0,97% 12%,100% 23%,96% 33%,100% 43%,97% 54%,100% 65%,96% 77%,99% 87%,100% 100%,0 100%);transform:translateX(calc(-115% * var(--tear))) rotate(calc(-12deg * var(--tear)))}
+.cover-paper.right{right:-1%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,4% 87%,1% 77%,4% 65%,1% 54%,4% 43%,0 33%,3% 23%,0 12%);transform:translateX(calc(115% * var(--tear))) rotate(calc(12deg * var(--tear)))}
+.cover-ribbon{position:absolute;z-index:2;background:linear-gradient(90deg,#d9ba84,#a77b46 50%,#e0c397);border:1px solid #ead3a2aa;box-shadow:0 2px 6px #39201555;opacity:calc(1 - var(--tear));transition:opacity .4s ease,transform .6s ease}
+.cover-ribbon.vertical{left:45%;width:10%;top:0;bottom:0;transform:translateY(calc(-110% * var(--tear)))}
+.cover-ribbon.horizontal{top:45%;height:8%;left:0;right:0;transform:translateX(calc(110% * var(--tear)))}
+.cover-bow{position:absolute;z-index:3;left:50%;top:49%;width:16px;height:20px;border-radius:35%;background:#c9a46c;border:1px solid #edce98;transform:translate(-50%,-50%) scale(calc(1 - var(--tear)));opacity:calc(1 - var(--tear));transition:opacity .35s ease,transform .45s ease;box-shadow:0 2px 5px #39201566}
+.cover-bow::before,.cover-bow::after{content:"";position:absolute;top:-9px;width:42px;height:25px;border:6px solid #ccaa72;box-shadow:inset 0 0 3px #4e282788,0 1px 3px #39201555;background:#6a282a44}
+.cover-bow::before{right:7px;transform:rotate(21deg);border-radius:55% 65% 12% 65%}
+.cover-bow::after{left:7px;transform:rotate(-21deg);border-radius:65% 55% 65% 12%}
+.cover-wrap.dragging .cover-paper,.cover-wrap.dragging .cover-ribbon,.cover-wrap.dragging .cover-bow{transition:none}
+.cover-wrap.unwrapped{pointer-events:none}
+.cover-hint{margin:.85rem 0 0;font-size:.95rem;font-style:italic;color:#6b282c}
+.cover-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cover-wrap[hidden],.cover-hint[hidden],.surprise-content .seal-button[hidden]{display:none!important}

@@ -130,7 +130,8 @@ function renderWrappedCover(host,coverSrc,doc=document) {
   }
   const hint=doc.createElement("p");hint.id="wrapHint";hint.className="cover-hint";hint.textContent="Tocca o trascina la carta, un pezzo alla volta";
   const status=doc.createElement("span");status.className="cover-sr";status.setAttribute("role","status");
-  stage.append(img,wrap);panel.append(stage,hint,status);host.replaceChildren(panel);
+  const dedication=doc.createElement("p");dedication.className="cover-hint";dedication.textContent="Oggi siamo sul New Yorker.";dedication.hidden=true;
+  stage.append(img,wrap);panel.append(stage,hint,dedication,status);host.replaceChildren(panel);
   const steps=5;
   let completed=0, start=null, done=false, suppressClick=false, ready=false;
   wrap.disabled=true;
@@ -143,7 +144,7 @@ function renderWrappedCover(host,coverSrc,doc=document) {
   function move(value){wrap.style.setProperty("--tear",String(Math.max(0,Math.min(1,value))));}
   function reveal(){
     if(done||!ready)return; done=true;wrap.classList.remove("dragging");wrap.classList.add("unwrapped");move(1);hint.hidden=true;img.removeAttribute("aria-hidden");status.textContent="Regalo scartato.";
-    const finish=()=>{wrap.hidden=true;};
+    const finish=()=>{wrap.hidden=true;dedication.hidden=false;};
     if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)finish();else setTimeout(finish,850);
   }
   function advance(){

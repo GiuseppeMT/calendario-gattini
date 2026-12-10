@@ -126,3 +126,36 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 .cover-hint{margin:.85rem 0 0;font-size:.95rem;font-style:italic;color:#6b282c}
 .cover-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cover-wrap[hidden],.cover-hint[hidden],.surprise-content .seal-button[hidden]{display:none!important}
+
+
+/* 10 dicembre — Gratta & Miao */
+.scratch-ticket{position:relative;overflow:hidden;padding:.55rem;border-radius:.45rem;background:#244337;color:#f6e8c9;white-space:normal;text-align:center;line-height:1.45;box-shadow:0 .4rem 1rem #34231d45}
+.scratch-frame{position:relative;padding:clamp(.65rem,3vw,1.3rem);border:3px double #bca16c;border-radius:.2rem;background:radial-gradient(ellipse at 50% 0,#47645175,transparent 65%),repeating-linear-gradient(130deg,#ffffff06 0 1px,transparent 1px 5px)}
+.scratch-kicker,.scratch-serial{font:600 clamp(.56rem,2.4vw,.72rem)/1.4 system-ui,sans-serif;letter-spacing:.13em;color:#e3ca96;margin:.3rem 0}
+.scratch-heading{font:italic normal clamp(1.7rem,7vw,2.9rem)/1.1 Georgia,serif;color:#f9edcf;margin:.45rem 0}
+.scratch-edition{font-size:.76rem;letter-spacing:.12em;color:#e2c99a;margin:.35rem 0}
+.scratch-instructions{font-size:.9rem;margin:1rem auto;max-width:24rem}
+.scratch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,2vw,.65rem)}
+.scratch-cell{position:relative;isolation:isolate;aspect-ratio:1;border:2px solid #c6a96e;border-radius:.28rem;background:radial-gradient(#fff4d2,#d7b87a);box-shadow:0 .15rem .3rem #14291e88;overflow:hidden}
+.scratch-symbol{position:absolute;inset:0;display:grid;place-items:center}
+.scratch-symbol svg{width:72%;height:72%;fill:#6b282c}
+.scratch-foil{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;transition:opacity .35s ease}
+.scratch-foil.scratch-cleared{opacity:0}
+.scratch-number{position:absolute;left:.22rem;top:.15rem;z-index:2;color:#333d36;font:600 .65rem system-ui;pointer-events:none}
+.scratch-access{position:absolute;z-index:3;inset:0;opacity:0;pointer-events:none;color:#40251b;background:#f4dfaa;border:2px solid #6b282c;font-size:.8rem}
+.scratch-access:focus-visible,.scratch-access.scratch-access-visible{opacity:1;pointer-events:auto}
+.scratch-access[hidden],.scratch-prize[hidden],.scratch-foil[hidden]{display:none!important}
+.scratch-status{color:#ecd7a8;font-size:.8rem;margin:.9rem 0}
+.scratch-prize{position:relative;padding:1rem .6rem;margin:.65rem 0 1rem;border:3px double #8e632c;border-radius:.25rem;background:radial-gradient(ellipse at top,#fff4ce,#e7cb87 70%,#d0a259);color:#542a23;animation:scratchPrize .55s ease both}
+.scratch-prize .scratch-kicker{color:#704326}
+.scratch-prize-star{font-size:1.6rem;line-height:1;color:#956127}
+.scratch-prize-title{font:italic normal clamp(1.65rem,7vw,2.65rem)/1.15 Georgia,serif;margin:.3rem 0;color:#6b282c}
+.scratch-prize-copy{font-size:1rem;margin:.6rem 0}
+.scratch-validity{font-size:.78rem;font-style:italic;margin:.6rem 0 0}
+.scratch-serial{border-top:1px solid #bca16c75;padding-top:.7rem;margin-top:.7rem}
+.scratch-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scratch-confetti-piece{position:absolute;left:var(--x);top:-15px;width:7px;height:12px;background:#d7ad58;opacity:0;animation:scratchFall 1.8s var(--d) ease-out both}
+.scratch-confetti-piece:nth-child(3n){background:#f6e8c9}.scratch-confetti-piece:nth-child(3n+1){background:#ab4f50}
+@keyframes scratchFall{0%{opacity:1;transform:translate(0,-10px) rotate(0)}100%{opacity:0;transform:translate(var(--drift),480px) rotate(var(--r))}}
+@keyframes scratchPrize{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.scratch-confetti{display:none}.scratch-prize,.scratch-foil{animation:none;transition:none}}

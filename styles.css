@@ -159,3 +159,8 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 @keyframes scratchFall{0%{opacity:1;transform:translate(0,-10px) rotate(0)}100%{opacity:0;transform:translate(var(--drift),480px) rotate(var(--r))}}
 @keyframes scratchPrize{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.scratch-confetti{display:none}.scratch-prize,.scratch-foil{animation:none;transition:none}}
+
+
+/* Grattatura mobile: impedisce pan e scroll soltanto nell'area di gioco. */
+.scratch-grid,.scratch-cell,.scratch-foil{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
+.paper-dialog.scratch-touch-active{overflow:hidden;overscroll-behavior:none;touch-action:none}

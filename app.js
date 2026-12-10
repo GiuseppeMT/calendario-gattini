@@ -197,6 +197,27 @@ function renderGoldenTicket(host, doc=document) {
   prize.append(el("span","scratch-prize-star","✦"),el("p","scratch-kicker","HAI VINTO IL JACKPOT!"),el("h4","scratch-prize-title","Golden Ticket"),el("p","scratch-prize-copy","Un’esperienza a sorpresa per noi due, organizzata interamente dal tuo gattino."),el("p","scratch-validity","Da riscattare nel 2027 · Per Alessia ♡"));
   const confetti=el("div","scratch-confetti");confetti.setAttribute("aria-hidden","true");
   let revealed=0;
+  const scrollBox=host.closest?.(".paper-dialog");
+  let activeTouch=null;
+  function stopScroll(e){if(e.cancelable)e.preventDefault();}
+  // Block Safari's native pan only for gestures started on the scratch foil.
+  grid.addEventListener("touchstart",e=>{
+    if(activeTouch!==null||!e.target.closest?.(".scratch-foil"))return;
+    const touch=e.changedTouches[0];if(!touch)return;
+    activeTouch=touch.identifier;scrollBox?.classList.add("scratch-touch-active");
+    stopScroll(e);
+  },{passive:false,capture:true});
+  grid.addEventListener("touchmove",e=>{if(activeTouch!==null)stopScroll(e);},{passive:false,capture:true});
+  function unlockTouch(e){
+    if(activeTouch===null)return;
+    if(Array.from(e.changedTouches).some(t=>t.identifier===activeTouch)){
+      stopScroll(e);activeTouch=null;scrollBox?.classList.remove("scratch-touch-active");
+    }
+  }
+  grid.addEventListener("touchend",unlockTouch,{passive:false,capture:true});
+  grid.addEventListener("touchcancel",unlockTouch,{passive:false,capture:true});
+  // Closing the modal must never leave it scroll-locked.
+  if(scrollBox)scrollBox.addEventListener("close",()=>{activeTouch=null;scrollBox.classList.remove("scratch-touch-active");},{once:true});
   function won(){
     if(revealed!==3)return;
     prize.hidden=false;status.textContent="Tre zampette! Hai vinto il Golden Ticket!";
@@ -226,7 +247,7 @@ function renderGoldenTicket(host, doc=document) {
     for(let i=0;i<1400;i++){const x=(i*67.13)%240,y=(i*113.79)%240;ctx.fillStyle=i%2?"rgba(255,255,255,.25)":"rgba(50,55,55,.14)";ctx.fillRect(x,y,1+(i%3),1);}
     ctx.strokeStyle="rgba(90,91,89,.35)";ctx.lineWidth=2;ctx.strokeRect(7,7,226,226);
     ctx.fillStyle="#656a69";ctx.textAlign="center";ctx.font="bold 20px Georgia";ctx.fillText("GRATTA",120,114);ctx.font="14px Georgia";ctx.fillText("✦ QUI ✦",120,138);
-    const side=24, radius=22, mask=new Uint8Array(side*side);let count=0;
+    const side=24, radius=28, mask=new Uint8Array(side*side);let count=0;
     function point(e){const rect=canvas.getBoundingClientRect();return {x:(e.clientX-rect.left)*240/rect.width,y:(e.clientY-rect.top)*240/rect.height};}
     function scratch(a,b){
       if(finished)return;
@@ -235,10 +256,33 @@ function renderGoldenTicket(host, doc=document) {
       for(let y=0;y<side;y++)for(let x=0;x<side;x++){const k=y*side+x;if(mask[k])continue;const px=(x+.5)*10,py=(y+.5)*10,t=len?Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/len)):0;if((px-a.x-t*dx)**2+(py-a.y-t*dy)**2<=radius**2){mask[k]=1;count++;}}
       if(count/(side*side)>=.60)finish();
     }
-    canvas.addEventListener("pointerdown",e=>{if(finished||pointer!==null||e.button!==0)return;e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture?.(pointer);last=point(e);scratch(last,last);});
+    // Touch Events handle fingers directly, including iOS Safari.
+    // Pointer Events retain mouse/pen support without processing a touch twice.
+    const nativeTouch=!!doc.defaultView&&("ontouchstart" in doc.defaultView);
+    canvas.addEventListener("pointerdown",e=>{if((nativeTouch&&e.pointerType==="touch")||finished||pointer!==null||e.button!==0)return;e.preventDefault();pointer=e.pointerId;canvas.setPointerCapture?.(pointer);last=point(e);scratch(last,last);});
     canvas.addEventListener("pointermove",e=>{if(finished||pointer!==e.pointerId||!last)return;e.preventDefault();const p=point(e);scratch(last,p);last=p;});
     function end(e){if(pointer===e.pointerId){pointer=null;last=null;}}
     canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);canvas.addEventListener("lostpointercapture",end);
+    let finger=null,touchLast=null;
+    canvas.addEventListener("touchstart",e=>{
+      if(finished||finger!==null)return;
+      const t=Array.from(e.changedTouches).find(t=>t.identifier===activeTouch);
+      if(!t)return;
+      stopScroll(e);finger=t.identifier;touchLast=point(t);scratch(touchLast,touchLast);
+    },{passive:false});
+    canvas.addEventListener("touchmove",e=>{
+      if(finished||finger===null||!touchLast)return;
+      const t=Array.from(e.changedTouches).find(t=>t.identifier===finger);
+      if(!t)return;
+      stopScroll(e);const p=point(t);scratch(touchLast,p);touchLast=p;
+    },{passive:false});
+    function endFinger(e){
+      if(finger!==null&&Array.from(e.changedTouches).some(t=>t.identifier===finger)){
+        stopScroll(e);finger=null;touchLast=null;
+      }
+    }
+    canvas.addEventListener("touchend",endFinger,{passive:false});
+    canvas.addEventListener("touchcancel",endFinger,{passive:false});
   }
   frame.append(grid,status,prize,el("p","scratch-serial","BIGLIETTO N° 000001 · 10 DICEMBRE 2026"));
   ticket.append(frame,confetti);host.replaceChildren(ticket);

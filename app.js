@@ -289,20 +289,44 @@ function renderGoldenTicket(host, doc=document) {
   ticket.append(frame,confetti);host.replaceChildren(ticket);
 }
 
+function mountMiaoGame(host) {
+  const box=document.createElement("section");box.className="miao-embed";
+  const frame=document.createElement("iframe");frame.className="miao-embed-frame";frame.title="Super Miao Bros — il gioco dell'11 dicembre";frame.src="super-miao-11.html?embed=1";frame.setAttribute("allow","autoplay");frame.setAttribute("scrolling","auto");
+  const fallback=document.createElement("a");fallback.className="miao-embed-fallback";fallback.href="super-miao-11.html";fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Se il gioco non si carica, aprilo a schermo intero ↗";
+  box.append(frame,fallback);host.replaceChildren(box);
+  let observer=null;
+  function fit(){
+    try{
+      const d=frame.contentDocument;
+      const main=d?.querySelector("main");if(!main)return;
+      const h=Math.ceil(main.getBoundingClientRect().height+12);
+      if(h>0&&Math.abs(frame.getBoundingClientRect().height-h)>2)frame.style.height=h+"px";
+    }catch(_){}
+  }
+  frame.addEventListener("load",()=>{
+    observer?.disconnect();
+    fit();
+    try{const main=frame.contentDocument.querySelector("main");if(main&&typeof ResizeObserver==="function"){observer=new ResizeObserver(fit);observer.observe(main);}}catch(_){}
+  });
+  const modal=host.closest("dialog");
+  modal?.addEventListener("close",()=>{observer?.disconnect();frame.remove();},{once:true});
+}
+
 function openSurprise(day) {
+  day = Number(day);
   const item = surprises.find(x => x.day === day);
   if (!item || !isUnlocked(day)) return;
   opened.add(day);
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened]));
   document.querySelector("#surpriseKicker").textContent = `GIORNO ${day} · DICEMBRE 2026`;
-  document.querySelector("#surpriseTitle").textContent = item.title;
+  document.querySelector("#surpriseTitle").textContent = day === 11 ? "Super Miao Bros" : item.title;
   document.querySelector("#surpriseBody").textContent = item.body;
   if (item.quiz) renderGattiniQuiz(document.querySelector("#surpriseBody"));
   if (item.wrapCover) renderWrappedCover(document.querySelector("#surpriseBody"), item.wrapCover);
   if (item.scratch) renderGoldenTicket(document.querySelector("#surpriseBody"));
-  dialog.classList.toggle("miao-dialog", Boolean(item.miao));
-  if (item.miao) renderSuperMiao(document.querySelector("#surpriseBody"));
-  document.querySelector("#surpriseContent .seal-button").hidden = Boolean(item.wrapCover || item.miao);
+  dialog.classList.toggle("miao-dialog", day === 11);
+  if (day === 11) mountMiaoGame(document.querySelector("#surpriseBody"));
+  document.querySelector("#surpriseContent .seal-button").hidden = Boolean(item.wrapCover || day === 11);
   const photo = document.querySelector("#surprisePhoto");
   photo.hidden = !item.photo;
   photo.alt = item.photoAlt || "Due persone con cappellini di Natale davanti a un tramonto nel deserto";
@@ -310,9 +334,12 @@ function openSurprise(day) {
   else photo.removeAttribute("src");
   const gift = document.querySelector("#giftAnimation");
   const content = document.querySelector("#surpriseContent");
-  gift.hidden = false; content.hidden = true;
-  dialog.showModal(); playChime(item.finale);
-  setTimeout(() => { gift.hidden = true; content.hidden = false; if (item.finale) celebrate(); }, 1450);
+  gift.hidden = day === 11; content.hidden = day !== 11;
+  dialog.showModal();
+  if (day !== 11) {
+    setTimeout(() => { gift.hidden = true; content.hidden = false; if (item.finale) celebrate(); }, 1450);
+  }
+  try { playChime(item.finale); } catch (_) {}
   createDoors();
 }
 

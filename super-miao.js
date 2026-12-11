@@ -1,46 +1,49 @@
 "use strict";
 function miaoEngine(){
-  const W=384,H=224,L=1512,G=186;
-  const ground=[[0,370],[418,784],[836,1196],[1246,L]];
-  const platforms=[[142,152,66],[255,134,64],[491,146,78],[648,124,70],[916,144,72],[1045,126,76],[1295,149,66]];
-  const hearts=[[87,166],[175,133],[309,115],[459,166],[682,105],[880,166],[1082,107],[1330,130]];
-  const checkpoints=[24,438,856,1264];
-  const signs=[[32,"CASA"],[454,"1 · TETTI"],[872,"2 · BOSCO"],[1270,"3 · IL TUO MIAO"]];
-  const s={x:24,y:G-24,vx:0,vy:0,grounded:true,facing:1,coyote:.1,buffer:0,held:false,collected:new Set(),checkpoint:0,time:0,falls:0,won:false,notice:0,flash:0,walk:0};
-  const reset=()=>{Object.assign(s,{x:checkpoints[s.checkpoint],y:G-24,vx:0,vy:0,grounded:true,coyote:.1,buffer:0,held:false,flash:.45});};
+  const W=384,H=224,L=2640,G=186,required=12;
+  const ground=[[0,370],[428,784],[850,1196],[1268,1535],[1608,1898],[1973,2255],[2333,L]];
+  const platforms=[[142,152,66],[255,134,64],[491,146,78],[648,124,70],[916,144,72],[1045,126,76],[1295,149,66],[1433,128,60],[1670,151,66],[1790,129,66],[2025,151,68],[2148,127,65],[2385,148,65],[2510,128,67]];
+  const hearts=[[87,166],[175,133],[309,115],[459,166],[535,127],[682,105],[880,166],[1082,107],[1330,130],[1462,109],[1640,166],[1823,110],[2058,132],[2180,108],[2415,129],[2540,109]];
+  const checkpoints=[24,448,870,1288,1628,1993,2353];
+  const signs=[[32,"CASA"],[454,"1 · TETTI"],[876,"2 · BOSCO"],[1290,"3 · NEVE"],[1630,"4 · PONTI"],[1996,"5 · STELLE"],[2355,"6 · CASA"]];
+  const enemies=[[218,245],[582,624],[972,1015],[1380,1412],[1745,1780],[2102,2138],[2460,2497]];
+  const s={x:24,y:G-24,vx:0,vy:0,grounded:true,facing:1,coyote:.1,buffer:0,held:false,collected:new Set(),checkpoint:0,time:0,falls:0,won:false,notice:0,flash:0,walk:0,hit:0};
+  const reset=()=>{Object.assign(s,{x:checkpoints[s.checkpoint],y:G-24,vx:0,vy:0,grounded:true,coyote:.1,buffer:0,held:false,flash:.85});};
+  function enemyAt(i){const [a,b]=enemies[i];return a+(b-a)*(.5+.5*Math.sin(s.time*(1.9+(i%3)*.35)+i*1.7));}
+  const surfaces=[...ground.map(([a,b])=>[a,G,b-a]),...platforms];
   function step(dt,input){
     if(s.won)return;
-    dt=Math.min(.04,Math.max(0,dt));s.time+=dt;s.notice=Math.max(0,s.notice-dt);s.flash=Math.max(0,s.flash-dt);
+    dt=Math.min(.04,Math.max(0,dt));s.time+=dt;s.notice=Math.max(0,s.notice-dt);s.flash=Math.max(0,s.flash-dt);s.hit=Math.max(0,s.hit-dt);
     const dir=(input.right?1:0)-(input.left?1:0);
     if(dir)s.facing=dir;
-    s.vx=dir*132;s.walk+=Math.abs(s.vx)*dt/11;
+    s.vx=dir*145;s.walk+=Math.abs(s.vx)*dt/11;
     if(input.jump&&!s.held)s.buffer=.13;else s.buffer=Math.max(0,s.buffer-dt);
     s.held=!!input.jump;
     s.coyote=s.grounded?.11:Math.max(0,s.coyote-dt);
-    if(s.buffer>0&&s.coyote>0){s.vy=-315;s.grounded=false;s.coyote=0;s.buffer=0;}
+    if(s.buffer>0&&s.coyote>0){s.vy=-320;s.grounded=false;s.coyote=0;s.buffer=0;}
     const oldBottom=s.y+24;
     s.x=Math.max(4,Math.min(L-20,s.x+s.vx*dt));
     s.vy=Math.min(440,s.vy+760*dt);s.y+=s.vy*dt;s.grounded=false;
-    const surfaces=[...ground.map(([a,b])=>[a,G,b-a]),...platforms];
     let landed=Infinity;
     if(s.vy>=0)for(const [x,y,w] of surfaces){if(s.x+15>x&&s.x<x+w&&oldBottom<=y+.1&&s.y+24>=y)landed=Math.min(landed,y);}
     if(landed<Infinity){s.y=landed-24;s.vy=0;s.grounded=true;}
     if(s.grounded&&Math.abs(s.y+24-G)<1)for(let i=1;i<checkpoints.length;i++){if(s.x>=checkpoints[i]&&s.x<checkpoints[i]+110)s.checkpoint=Math.max(s.checkpoint,i);}
     for(let i=0;i<hearts.length;i++){if(s.collected.has(i))continue;const [x,y]=hearts[i];if(Math.abs(s.x+8-x)<17&&Math.abs(s.y+12-y)<19){s.collected.add(i);if(input.onHeart)input.onHeart();}}
-    if(s.y>H+55){s.falls++;reset();}
-    if(s.x>1430&&s.grounded){if(s.collected.size>=6){s.won=true;}else{s.notice=2.5;s.x=Math.min(s.x,1450);}}
+    if(s.flash===0)for(let i=0;i<enemies.length;i++){const x=enemyAt(i);if(s.x+15>x-8&&s.x<x+8&&s.y+24>G-12&&s.y<G){s.falls++;s.hit=1.6;reset();if(input.onHit)input.onHit();return;}}
+    if(s.y>H+55){s.falls++;reset();if(input.onHit)input.onHit();}
+    if(s.x>L-82&&s.grounded){if(s.collected.size>=required){s.won=true;}else{s.notice=2.5;s.x=Math.min(s.x,L-62);}}
   }
-  return {W,H,L,G,ground,platforms,hearts,checkpoints,signs,s,step,reset};
+  return {W,H,L,G,ground,platforms,hearts,checkpoints,signs,enemies,enemyAt,required,s,step,reset};
 }
 
 function renderSuperMiao(host,doc=document){
-  const game=miaoEngine(), {W,H,L,G,ground,platforms,hearts,signs,s}=game;
+  const game=miaoEngine(), {W,H,L,G,ground,platforms,hearts,signs,enemies,enemyAt,required,s}=game;
   const win=doc.defaultView||window;
   const modal=host.closest(".paper-dialog");
   function el(tag,cls,txt){const e=doc.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
   const root=el("section","miao-game");
   const hud=el("div","miao-hud");
-  const count=el("span","miao-hud-hearts","♥ 0 / 8"), progress=el("span","miao-hud-progress","01 · IL VIAGGIO"), sound=el("button","miao-sound","♫");sound.type="button";sound.setAttribute("aria-label","Attiva effetti sonori");sound.setAttribute("aria-pressed","false");
+  const count=el("span","miao-hud-hearts","♥ 0 / "+hearts.length), progress=el("span","miao-hud-progress","01 · IL VIAGGIO"), sound=el("button","miao-sound","♫");sound.type="button";sound.setAttribute("aria-label","Attiva effetti sonori");sound.setAttribute("aria-pressed","false");
   hud.append(count,progress,sound);
   const stage=el("div","miao-stage");
   const canvas=el("canvas","miao-canvas");canvas.width=W;canvas.height=H;canvas.setAttribute("aria-label","Super Miao Bros, un mondo innevato con piattaforme e cuori da raccogliere");
@@ -48,7 +51,7 @@ function renderSuperMiao(host,doc=document){
   const tag=el("p","miao-tag","11 DICEMBRE · GATTINI ARCADE");
   const heading=el("h3","miao-logo","SUPER MIAO BROS");
   const sub=el("p","miao-subtitle","La missione della gattina");
-  const intro=el("p","miao-intro","Attraversa il piccolo mondo di Natale, raccogli almeno 6 cuori su 8 e raggiungi il tuo gattino.");
+  const intro=el("p","miao-intro","Attraversa sette zone, salta i burroni e le palle di neve in movimento. Raccogli almeno 12 cuori su 16!");
   const start=el("button","miao-start","INIZIA ▶");start.type="button";
   overlay.append(tag,heading,sub,intro,start);
   stage.append(canvas,overlay);
@@ -57,7 +60,7 @@ function renderSuperMiao(host,doc=document){
   const left=el("button","miao-key","◀"),right=el("button","miao-key","▶"),jump=el("button","miao-key miao-jump","↑ SALTA");
   [[left,"Sinistra"],[right,"Destra"],[jump,"Salta"]].forEach(([b,label])=>{b.type="button";b.setAttribute("aria-label",label);});
   arrows.append(left,right);controls.append(arrows,jump);
-  const tip=el("p","miao-tip","Tieni premuta una freccia e salta. Se cadi, riparti dal punto più vicino.");
+  const tip=el("p","miao-tip","Salta i burroni e le palle di neve. I cuori raccolti restano tuoi anche se cadi.");
   const announce=el("p","miao-sr");announce.setAttribute("role","status");
   const final=el("div","miao-final");final.hidden=true;
   const finalTitle=el("h3","miao-final-title","MISSIONE COMPIUTA!");
@@ -65,7 +68,7 @@ function renderSuperMiao(host,doc=document){
   const reward=el("p","miao-reward","100 coccoline + 1 bacino immediato ♡");
   const replay=el("button","miao-start","GIOCA ANCORA ↻");replay.type="button";
   final.append(finalTitle,finalText,reward,replay);
-  root.append(hud,stage,controls,tip,final,announce);host.replaceChildren(root);
+  stage.append(final);root.append(hud,stage,controls,tip,announce);host.replaceChildren(root);
   const ctx=canvas.getContext("2d");if(!ctx){intro.textContent="Il browser non supporta il gioco. Prova con Safari o Chrome.";start.disabled=true;return;}
   ctx.imageSmoothingEnabled=false;
   let mode="intro",raf=0,previous=0,acc=0,camera=0,ending=0,disposed=false,audio=null,sfx=false;
@@ -115,23 +118,26 @@ function renderSuperMiao(host,doc=document){
     for(const [x,y,w] of platforms){rect(x,y,w,9,"#775260");rect(x,y,w,3,"#f6dfc7");rect(x+2,y+9,w-4,2,"#4d4054");for(let j=7;j<w-5;j+=12)rect(x+j,y+5,4,2,"#ae7a7a");}
     for(const [x,label] of signs){rect(x,G-22,3,22,"#76515c");rect(x-3,G-25,Math.max(35,label.length*5+5),10,"#594150");text(label,x,G-18,"#f7dcb6",6);}
     for(let i=0;i<hearts.length;i++){if(s.collected.has(i))continue;const [x,y]=hearts[i];drawHeart(x-7,y-6+Math.round(Math.sin(t*4+i)*2));rect(x-4,y-4+Math.round(Math.sin(t*4+i)*2),2,2,"#ffc5bd");}
-    const gx=1467;rect(gx-20,G-49,42,49,"#654551");rect(gx-23,G-51,48,5,"#f2d4b8");rect(gx-18,G-45,38,43,"#b47a75");rect(gx-10,G-33,20,33,"#493c50");rect(gx-25,G-54,52,3,"#8a5764");drawHeart(gx-6,G-66,2,"#f2a0a4");
+    for(let i=0;i<enemies.length;i++){const x=enemyAt(i),y=G-14;rect(x-5,y,10,2,"#f8eadd");rect(x-8,y+2,16,10,"#e3ddd7");rect(x-5,y+12,10,2,"#c0bdc9");rect(x-5,y+3,4,3,"#fff8e9");rect(x+3,y+7,2,2,"#9d90a6");rect(x-2,y+9,3,2,"#aa99a7");}
+    for(let i=1;i<game.checkpoints.length;i++){const x=game.checkpoints[i]-8;rect(x,G-38,2,38,"#c4a58c");rect(x+2,G-38,13,8,i<=s.checkpoint?"#e9b786":"#8c7c97");rect(x+2,G-30,9,3,i<=s.checkpoint?"#d79578":"#766981");}
+    const gx=L-45;rect(gx-20,G-49,42,49,"#654551");rect(gx-23,G-51,48,5,"#f2d4b8");rect(gx-18,G-45,38,43,"#b47a75");rect(gx-10,G-33,20,33,"#493c50");rect(gx-25,G-54,52,3,"#8a5764");drawHeart(gx-6,G-66,2,"#f2a0a4");
     if(mode==="end"){const p=Math.min(1,ending/1.1);catAt(gx-30+18*p,G-24,"self",false);catAt(gx+8-12*p,G-24,"other",true);for(let i=0;i<6;i++)drawHeart(gx-16+i*7,G-35-((ending*18+i*9)%35),1,"#ffc0b6");}
     else {catAt(gx+8,G-24,"other",true);if(s.flash===0||Math.floor(s.flash*25)%2===0)catAt(s.x,s.y,"self",s.facing<0,s.grounded&&s.vx?Math.floor(s.walk):0);}
     ctx.restore();
     for(let i=0;i<29;i++){let x=((i*79+Math.floor(t*4))%W+W)%W,y=(i*47+t*(5+i%3))%H;rect(x,y,1+(i%9===0?1:0),1,"#f8eadd");}
-    if(s.notice>0&&mode==="play"){rect(42,8,W-84,22,"#493844");text("Servono almeno 6 cuori! Torna indietro.",W/2,22,"#fff0ce",8,"center");}
+    if(s.notice>0&&mode==="play"){rect(42,8,W-84,22,"#493844");text("Servono almeno 12 cuori! Torna indietro.",W/2,22,"#fff0ce",8,"center");}
+    if(s.hit>0&&mode==="play"){rect(60,8,W-120,22,"#493844");text("Attenta alle palle di neve!",W/2,22,"#fff0ce",8,"center");}
     if(mode==="intro"){rect(0,H-15,W,15,"#3e3442");text("ALESSIA  ·  PLAYER 01",W/2,H-5,"#f2d7ba",8,"center");}
   }
-  function updateHud(){count.textContent="♥ "+s.collected.size+" / 8";progress.textContent=s.x<418?"01 · TETTI":s.x<836?"02 · VILLAGGIO":s.x<1246?"03 · BOSCO":"04 · CASA";}
+  function updateHud(){count.textContent="♥ "+s.collected.size+" / "+hearts.length;const zone=game.checkpoints.filter(x=>s.x>=x).length;progress.textContent=String(Math.max(1,zone)).padStart(2,"0")+" / 07 · "+["TETTI","VILLAGGIO","BOSCO","NEVE","PONTI","STELLE","CASA"][Math.max(0,zone-1)];}
   function finish(){mode="end";ending=0;clear();controls.hidden=true;tip.hidden=true;announce.textContent="Missione compiuta, hai trovato il tuo gattino!";[523,659,784,1047].forEach((n,i)=>tone(n,.22,i*.11));}
   function loop(now){if(disposed)return;const dt=previous?Math.min(.05,(now-previous)/1000):0;previous=now;
     if(mode==="play"){
-      acc+=dt;while(acc>=1/120){game.step(1/120,{left:held.left.size>0,right:held.right.size>0,jump:held.jump.size>0,onHeart:()=>{tone(880);announce.textContent="Cuore raccolto!";}});acc-=1/120;if(s.won){finish();break;}}
+      acc+=dt;while(acc>=1/120){game.step(1/120,{left:held.left.size>0,right:held.right.size>0,jump:held.jump.size>0,onHeart:()=>{tone(880);announce.textContent="Cuore raccolto!";},onHit:()=>{tone(180,.18);announce.textContent="Riprova dal checkpoint, i cuori sono salvi.";}});acc-=1/120;if(s.won){finish();break;}}
       camera=Math.max(0,Math.min(L-W,s.x-W*.38));updateHud();
     }else if(mode==="end"){ending+=dt;camera=L-W;if(ending>1.3)final.hidden=false;}
     draw();raf=win.requestAnimationFrame(loop);
   }
-  function begin(){Object.assign(s,{x:24,y:G-24,vx:0,vy:0,grounded:true,facing:1,coyote:.1,buffer:0,held:false,checkpoint:0,time:0,falls:0,won:false,notice:0,flash:0,walk:0});s.collected.clear();mode="play";camera=0;ending=0;acc=0;clear();overlay.hidden=true;final.hidden=true;controls.hidden=false;tip.hidden=false;updateHud();announce.textContent="Partita iniziata.";}
+  function begin(){Object.assign(s,{x:24,y:G-24,vx:0,vy:0,grounded:true,facing:1,coyote:.1,buffer:0,held:false,checkpoint:0,time:0,falls:0,won:false,notice:0,flash:0,walk:0,hit:0});s.collected.clear();mode="play";camera=0;ending=0;acc=0;clear();overlay.hidden=true;final.hidden=true;controls.hidden=false;tip.hidden=false;updateHud();announce.textContent="Partita iniziata.";}
   start.addEventListener("click",begin);replay.addEventListener("click",begin);draw();raf=win.requestAnimationFrame(loop);
 }

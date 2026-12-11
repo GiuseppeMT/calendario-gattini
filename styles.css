@@ -202,3 +202,9 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 @keyframes miao-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-height:500px) and (orientation:landscape){.miao-dialog{padding:.35rem!important}.miao-dialog #surpriseTitle,.miao-dialog #surpriseKicker{display:none}.miao-game{max-width:32rem}.miao-stage{width:72%;margin:0 auto}.miao-controls{margin:.25rem 0}.miao-key{height:42px}.miao-tip{display:none}}
 @media(prefers-reduced-motion:reduce){.miao-final{animation:none}}
+
+/* Day 11: embed the proven standalone game in the calendar dialog. */
+.miao-embed{width:100%;margin:0 auto;text-align:center;line-height:1.35}
+.miao-embed-frame{display:block;width:100%;height:clamp(275px,68vh,520px);border:0;border-radius:8px;background:#372f42}
+.miao-embed-fallback{display:inline-block;margin:.6rem 0 0;color:#6b2028;font-size:.78rem;text-decoration:underline}
+.miao-dialog #surpriseContent{padding:0}

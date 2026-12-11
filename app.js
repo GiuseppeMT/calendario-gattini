@@ -71,7 +71,7 @@ function createDoors() {
 
 document.querySelector("#todayButton").addEventListener("click", () => {
   const p = romeParts();
-  const day = PREVIEW ? (surprises.find(item => !opened.has(item.day))?.day || 24) : (p.year === 2026 && p.month === 12 ? Math.min(24, p.day) : 1);
+  const day = p.year === 2026 && p.month === 12 ? Math.min(24, p.day) : (PREVIEW ? (surprises.find(item => !opened.has(item.day))?.day || 24) : 1);
   if (isUnlocked(day)) openSurprise(day);
   else document.querySelector("#statusHint").textContent = "La prima casella si aprirà il 1° dicembre 2026.";
 });

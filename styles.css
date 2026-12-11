@@ -208,3 +208,17 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 .miao-embed-frame{display:block;width:100%;height:clamp(275px,68vh,520px);border:0;border-radius:8px;background:#372f42}
 .miao-embed-fallback{display:inline-block;margin:.6rem 0 0;color:#6b2028;font-size:.78rem;text-decoration:underline}
 .miao-dialog #surpriseContent{padding:0}
+
+
+/* Super Miao Bros — landscape arcade, only for day 11 */
+.paper-dialog.miao-dialog{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;box-sizing:border-box;padding:0!important;border:0;border-radius:0;overflow:hidden;background:#372f42;color:#f9e4cb;overscroll-behavior:none}
+.paper-dialog.miao-dialog::before{display:none}
+.miao-dialog #surpriseContent:not([hidden]){position:absolute;inset:0;display:grid;grid-template-rows:calc(32px + env(safe-area-inset-top,0px)) minmax(0,1fr);align-items:stretch;padding:0;margin:0}
+.miao-dialog #surpriseKicker{display:none!important}
+.miao-dialog #surpriseTitle{display:flex!important;align-items:center;justify-content:center;position:relative;font-size:clamp(.85rem,2.7vw,1.05rem);font-family:monospace;font-weight:700;color:#ffdfa9;margin:0!important;padding:env(safe-area-inset-top,0px) 48px 0;height:auto;line-height:1;background:#30293b}
+.miao-dialog .dialog-close{position:absolute;top:calc(2px + env(safe-area-inset-top,0px));right:calc(7px + env(safe-area-inset-right,0px));z-index:5;width:29px;height:29px;line-height:1;font-size:24px;color:#ffdfa9;border:1px solid #a48a83;border-radius:5px;background:#54465a}
+.miao-dialog #surpriseBody{position:relative;height:100%;min-height:0;margin:0!important;padding:0;overflow:hidden}
+.miao-dialog .miao-embed{position:relative;width:100%;height:100%;margin:0;padding:0;overflow:hidden}
+.miao-dialog .miao-embed-frame{display:block;width:100%;height:100%;min-height:0;border:0;border-radius:0;background:#372f42}
+.miao-dialog .miao-embed-fallback{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:calc(8px + env(safe-area-inset-left,0px));z-index:5;margin:0;color:#e3c9b8;font:600 10px/1.1 monospace;text-decoration:underline}
+.miao-dialog #surprisePhoto[hidden],.miao-dialog .seal-button[hidden]{display:none!important}

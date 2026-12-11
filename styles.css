@@ -164,3 +164,41 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 /* Grattatura mobile: impedisce pan e scroll soltanto nell'area di gioco. */
 .scratch-grid,.scratch-cell,.scratch-foil{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
 .paper-dialog.scratch-touch-active{overflow:hidden;overscroll-behavior:none;touch-action:none}
+
+
+/* 11 dicembre — Super Miao Bros */
+.paper-dialog.miao-dialog{width:min(95vw,48rem);max-height:94vh;max-height:94dvh;padding:clamp(.65rem,3vw,1.65rem);overscroll-behavior:contain}
+.miao-dialog #surpriseTitle{font-size:clamp(1.35rem,5vw,2.1rem);margin:.1rem 2rem .55rem}
+.miao-dialog #surpriseKicker{font-size:.64rem;letter-spacing:.13em}
+.miao-dialog .surprise-body{margin:0;white-space:normal}
+.miao-game{position:relative;box-sizing:border-box;width:100%;max-width:42rem;margin:auto;border:3px double #cda87b;border-radius:10px;padding:clamp(.35rem,1.5vw,.75rem);background:#372f42;color:#f9e4cb;line-height:1.3;text-align:center;box-shadow:0 .45rem 1rem #2d203744;font-family:Georgia,serif}
+.miao-game *{box-sizing:border-box}
+.miao-hud{display:flex;justify-content:space-between;align-items:center;gap:.3rem;min-height:30px;margin:0 0 .45rem;padding:0 .15rem;font:700 clamp(.65rem,2.6vw,.9rem)/1.2 monospace;letter-spacing:.025em}
+.miao-hud-hearts{color:#ffb1b8;white-space:nowrap}
+.miao-hud-progress{color:#ebcfa7;font-size:.85em}
+.miao-sound{background:#54465a;color:#ffe4ba;border:1px solid #a48a83;border-radius:5px;width:32px;height:29px;font-size:1.05rem;padding:0;cursor:pointer}
+.miao-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:384/224;border:2px solid #bca08b;border-radius:4px;overflow:hidden;background:#5b526c}
+.miao-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.miao-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.12rem,1vw,.45rem);padding:clamp(.3rem,2vw,1rem);background:linear-gradient(180deg,#302b46de,#463549e9);color:#fff0d4}
+.miao-tag{margin:0;font:700 clamp(.43rem,1.75vw,.75rem)/1.1 monospace;letter-spacing:.1em;color:#ebc8a9}
+.miao-logo{margin:0;font:900 clamp(1.35rem,5.9vw,3rem)/.98 monospace;letter-spacing:-.06em;color:#ffdca5;text-shadow:2px 3px #a95f72,4px 5px #34283a}
+.miao-subtitle{margin:.12rem 0;color:#f6b6ba;font:700 clamp(.7rem,2.5vw,1.1rem)/1.1 monospace}
+.miao-intro{max-width:27rem;margin:.2rem 0;font-size:clamp(.65rem,2.55vw,1rem);line-height:1.23}
+.miao-start{border:2px solid #ffe6bc;background:#e8bc83;color:#442f40;border-radius:4px;padding:.55rem .9rem;box-shadow:0 3px #9b645e;font:900 clamp(.68rem,2.6vw,.95rem)/1 monospace;cursor:pointer;touch-action:manipulation}
+.miao-start:active{transform:translateY(2px);box-shadow:0 1px #9b645e}
+.miao-controls{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.65rem .1rem .25rem;touch-action:none;overscroll-behavior:none}
+.miao-arrows{display:flex;gap:.5rem;touch-action:none}
+.miao-key{display:grid;place-items:center;min-width:clamp(50px,16vw,76px);height:clamp(48px,15vw,65px);padding:.25rem;border:2px solid #e8c5a5;border-radius:9px;background:#65536c;color:#fff0da;font:900 1.25rem/1 monospace;box-shadow:0 4px #231f32;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.miao-jump{min-width:clamp(88px,29vw,140px);background:#a4596b;font-size:clamp(.8rem,3vw,1.05rem)}
+.miao-key.miao-pressed,.miao-key:active{background:#e5b583;color:#3b2e43;transform:translateY(3px);box-shadow:0 1px #231f32}
+.miao-key:focus-visible,.miao-start:focus-visible,.miao-sound:focus-visible{outline:2px solid #fff3bb;outline-offset:3px}
+.miao-tip{color:#e2c9bc;font-size:clamp(.65rem,2.45vw,.85rem);margin:.65rem .15rem .25rem}
+.miao-final{padding:1rem .55rem .65rem;background:linear-gradient(155deg,#674756,#483a52);margin-top:.55rem;border:1px solid #cda87b;border-radius:4px;animation:miao-reveal .45s ease both}
+.miao-final-title{margin:0;color:#ffdfa9;font:900 clamp(1rem,4vw,1.7rem)/1.2 monospace}
+.miao-final-text{font-size:clamp(.9rem,3.8vw,1.25rem);font-style:italic;line-height:1.35;margin:.7rem auto;max-width:26rem}
+.miao-reward{color:#ffb7bb;font-weight:bold;font-size:clamp(.8rem,3vw,1rem);margin:.5rem 0 .9rem}
+.miao-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.miao-game [hidden]{display:none!important}
+@keyframes miao-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:500px) and (orientation:landscape){.miao-dialog{padding:.35rem!important}.miao-dialog #surpriseTitle,.miao-dialog #surpriseKicker{display:none}.miao-game{max-width:32rem}.miao-stage{width:72%;margin:0 auto}.miao-controls{margin:.25rem 0}.miao-key{height:42px}.miao-tip{display:none}}
+@media(prefers-reduced-motion:reduce){.miao-final{animation:none}}

@@ -291,25 +291,11 @@ function renderGoldenTicket(host, doc=document) {
 
 function mountMiaoGame(host) {
   const box=document.createElement("section");box.className="miao-embed";
-  const frame=document.createElement("iframe");frame.className="miao-embed-frame";frame.title="Super Miao Bros — il gioco dell'11 dicembre";frame.src="super-miao-11.html?embed=1";frame.setAttribute("allow","autoplay");frame.setAttribute("scrolling","auto");
-  const fallback=document.createElement("a");fallback.className="miao-embed-fallback";fallback.href="super-miao-11.html";fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Se il gioco non si carica, aprilo a schermo intero ↗";
+  const frame=document.createElement("iframe");frame.className="miao-embed-frame";frame.title="Super Miao Bros — il gioco dell'11 dicembre";frame.src="super-miao-11.html?embed=1&v=20261211-landscape2";frame.setAttribute("allow","autoplay; fullscreen");frame.setAttribute("allowfullscreen","");frame.setAttribute("scrolling","auto");
+  const fallback=document.createElement("a");fallback.className="miao-embed-fallback";fallback.href="super-miao-11.html?v=20261211-landscape2";fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Apri in una pagina ↗";
   box.append(frame,fallback);host.replaceChildren(box);
-  let observer=null;
-  function fit(){
-    try{
-      const d=frame.contentDocument;
-      const main=d?.querySelector("main");if(!main)return;
-      const h=Math.ceil(main.getBoundingClientRect().height+12);
-      if(h>0&&Math.abs(frame.getBoundingClientRect().height-h)>2)frame.style.height=h+"px";
-    }catch(_){}
-  }
-  frame.addEventListener("load",()=>{
-    observer?.disconnect();
-    fit();
-    try{const main=frame.contentDocument.querySelector("main");if(main&&typeof ResizeObserver==="function"){observer=new ResizeObserver(fit);observer.observe(main);}}catch(_){}
-  });
   const modal=host.closest("dialog");
-  modal?.addEventListener("close",()=>{observer?.disconnect();frame.remove();},{once:true});
+  modal?.addEventListener("close",()=>{frame.remove();},{once:true});
 }
 
 function openSurprise(day) {

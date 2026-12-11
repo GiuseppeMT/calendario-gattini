@@ -1,0 +1,345 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#373044"><title>Super Miao Bros · 11 dicembre</title><style>:root {
+  --wine: #6b2028;
+  --wine-dark: #3b1419;
+  --cream: #efe1c5;
+  --paper: #d7c19a;
+  --ink: #3b2b25;
+  --gold: #b38a52;
+  --forest: #233c35;
+  color-scheme: dark;
+  font-family: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #2d1317; }
+body {
+  min-height: 100vh; margin: 0; color: var(--cream); overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(183,125,94,.22), transparent 30rem),
+    repeating-linear-gradient(94deg, rgba(255,255,255,.018) 0 1px, transparent 1px 5px),
+    linear-gradient(160deg, #39181d, #1d1716 75%);
+}
+body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.2; mix-blend-mode:soft-light; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
+button { font: inherit; }
+#snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:20; opacity:.65; }
+.topbar { position:relative; z-index:30; display:grid; grid-template-columns:3rem 1fr 3rem; align-items:center; gap:1rem; width:min(64rem, 100%); margin:auto; padding:1rem max(1rem, env(safe-area-inset-left)); }
+.countdown { text-align:center; }
+.countdown strong { display:block; font-size:clamp(.95rem, 3vw, 1.15rem); font-weight:normal; }
+.eyebrow { margin:.25rem 0; color:#c8a576; font:700 .75rem/1.3 system-ui,sans-serif; letter-spacing:.18em; }
+.round-button { width:3rem; height:3rem; border:1px solid rgba(222,192,146,.55); border-radius:50%; color:var(--cream); background:rgba(48,22,25,.75); cursor:pointer; font-size:1.25rem; box-shadow:0 .25rem 1rem #170b0d55; }
+.round-button:hover,.round-button:focus-visible { background:#7b3038; outline:2px solid #e6c997; outline-offset:3px; }
+main { position:relative; z-index:2; }
+.hero { width:min(72rem, 100%); margin:auto; padding:1rem clamp(.8rem, 3vw, 2rem) 2rem; text-align:center; }
+.for,.intro { display:none; }
+h1 { position:absolute; overflow:hidden; width:1px; height:1px; margin:-1px; clip:rect(0 0 0 0); white-space:nowrap; }
+.calendar-frame { width:min(100%, 51rem); margin:auto; padding:clamp(.65rem, 2vw, 1.15rem); border:1px solid #b68b54; background:#4d2a27; box-shadow:0 1.5rem 4rem #09050599, inset 0 0 0 .25rem #261717, inset 0 0 0 .35rem #987447; transform:rotate(-.15deg); }
+.calendar-art { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:1240/1269; border:1px solid #8e704d; background:
+  linear-gradient(rgba(47,45,38,.22),rgba(47,31,26,.36)),
+  url("assets/a_highly_detailed_cozy_vintage_holiday_advent_c.png") center/cover no-repeat,
+  radial-gradient(circle at 50% 12%, #d2aa78 0 4%, transparent 25%),
+  linear-gradient(#526258 0 42%, #7b6350 42% 65%, #3b3b31 65%);
+}
+.calendar-art::after { content:""; position:absolute; z-index:8; inset:0; pointer-events:none; box-shadow:inset 0 0 3rem #2a1716bb; background:linear-gradient(90deg,rgba(74,38,28,.2),transparent 25% 75%,rgba(74,38,28,.2)); }
+.moon { position:absolute; top:6%; left:50%; width:12%; aspect-ratio:1; border-radius:50%; transform:translateX(-50%); background:#dbc5a0; box-shadow:0 0 2rem #f0d7a588; opacity:.55; }
+.pine { position:absolute; bottom:0; z-index:1; width:28%; height:78%; background:linear-gradient(100deg,#263a31,#182b25); clip-path:polygon(50% 0,68% 28%,60% 28%,82% 55%,70% 54%,100% 88%,58% 82%,55% 100%,42% 100%,40% 82%,0 88%,30% 54%,18% 55%,40% 28%,32% 28%); opacity:.85; }
+.pine-left { left:-9%; }.pine-right { right:-9%; transform:scaleX(-1); }
+.moon,.pine,.village { display:none; }
+.village { position:absolute; z-index:1; inset:auto 20% 5% 20%; height:30%; display:flex; align-items:flex-end; justify-content:center; gap:3%; opacity:.65; }
+.village span { width:28%; height:52%; background:#4b332a; clip-path:polygon(0 26%,50% 0,100% 26%,100% 100%,0 100%); }
+.village span:nth-child(2){height:75%}.village span:nth-child(3){height:43%}
+.doors { position:absolute; z-index:9; inset:0; }
+.door { position:absolute; border:2px solid transparent; border-radius:8%; color:transparent; background:transparent; cursor:pointer; font-size:0; transition:background .18s ease, box-shadow .18s ease, transform .18s ease; }
+.door:hover:not(:disabled),.door:focus-visible { transform:translateY(-2px); outline:3px solid #f4d5a5; outline-offset:2px; background:rgba(245,218,170,.13); box-shadow:0 0 1.4rem #f5c98466; }
+.door:disabled { cursor:not-allowed; }
+.door:disabled:hover { background:rgba(30,20,16,.22); }
+.door.is-open::after { content:"✓"; position:absolute; right:6%; bottom:5%; display:grid; place-items:center; width:clamp(1rem,3vw,1.55rem); aspect-ratio:1; border-radius:50%; color:#f5dec0; background:#6b2028d9; font:700 clamp(.65rem,2vw,.9rem)/1 system-ui,sans-serif; box-shadow:0 .15rem .4rem #0008; }
+.door .lock { position:absolute; overflow:hidden; width:1px; height:1px; clip:rect(0 0 0 0); }
+.today-hotspot { position:absolute; z-index:10; left:34.2%; top:89%; width:31.2%; height:5.8%; border:0; border-radius:999px; color:transparent; background:transparent; cursor:pointer; font-size:0; }
+.today-hotspot:hover,.today-hotspot:focus-visible { outline:3px solid #f4d5a5; outline-offset:3px; background:rgba(255,235,195,.12); }
+.status-hint { min-height:1.5em; margin:1.1rem auto 0; font-size:1rem; color:#d2ba92; }
+.paper-dialog { width:min(92vw,35rem); max-height:88vh; overflow:auto; border:1px solid #b4905f; border-radius:.25rem; padding:clamp(1.4rem,5vw,2.4rem); color:var(--ink); background:var(--paper); box-shadow:0 2rem 6rem #000b; }
+.paper-dialog::backdrop { background:#190b0dc9; backdrop-filter:blur(4px); }
+.paper-dialog::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.2; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='p'%3E%3CfeTurbulence baseFrequency='.5' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.24'/%3E%3C/svg%3E"); }
+.paper-dialog h2 { position:relative; margin:.3rem 0 1rem; font-size:clamp(1.8rem,7vw,2.8rem); color:#6b2028; font-weight:normal; }
+.dialog-close { position:absolute; z-index:2; top:.5rem; right:.75rem; border:0; background:transparent; color:#5f3b35; font-size:2rem; cursor:pointer; }
+.gift-animation { position:relative; width:9rem; height:9rem; margin:2rem auto; animation:giftWiggle .6s ease 2; }
+.gift-box,.gift-lid { position:absolute; left:15%; width:70%; background:#7a252e; border:3px solid #bd945c; }
+.gift-box { bottom:7%; height:62%; }.gift-lid { z-index:2; top:23%; left:10%; width:80%; height:20%; animation:liftLid .8s .9s ease forwards; }
+.gift-box::after,.gift-lid::after { content:""; position:absolute; left:42%; top:0; width:16%; height:100%; background:#bd945c; }
+@keyframes giftWiggle { 25%{transform:rotate(-3deg)} 75%{transform:rotate(3deg)} }
+@keyframes liftLid { to{transform:translateY(-3.2rem) rotate(8deg);opacity:0} }
+.surprise-content { position:relative; animation:fadeUp .5s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(.6rem)} }
+.surprise-body { font-size:1.08rem; line-height:1.7; white-space:pre-line; }
+.surprise-photo { max-width:100%; max-height:55vh; border-radius:.25rem; }
+.seal-button { margin-top:1rem; border:1px solid #68222a; border-radius:999px; padding:.75rem 1.15rem; color:#f5e5c7; background:#6b2028; cursor:pointer; }
+.album-grid { position:relative; display:grid; grid-template-columns:repeat(auto-fit,minmax(8rem,1fr)); gap:.8rem; }
+.album-card { min-height:7rem; border:1px solid #9d7c52; padding:.8rem; text-align:left; color:#3f2a25; background:#e5d4b4; cursor:pointer; transform:rotate(var(--tilt)); }
+.album-empty { grid-column:1/-1; padding:2rem 1rem; border:1px dashed #9d7c52; }
+footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center; color:#bba98e; font-size:.9rem; }
+@media (max-width:520px){ .calendar-frame{padding:.4rem}.topbar{padding-top:max(.75rem,env(safe-area-inset-top))} }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#snow{display:none} }
+
+
+/* Quiz dei gattini — 8 dicembre */
+.kitty-quiz{position:relative;text-align:center;padding:clamp(.65rem,3vw,1.3rem);background:#f3e5c9;border:1px solid #aa8555;border-radius:.35rem;color:#6b282c;white-space:normal;line-height:1.45}
+.kitty-emblem{font-size:1.8rem;line-height:1.35;margin-bottom:.75rem}
+.kitty-progress{display:flex;gap:.3rem;margin:.5rem 0 .65rem}
+.kitty-progress span{height:5px;border-radius:20px;flex:1;background:#d8c6a7}
+.kitty-progress span.filled{background:#753239}
+.kitty-kicker{font:700 .72rem/1.35 system-ui,sans-serif;letter-spacing:.13em;color:#79553b;margin:.5rem 0}
+.kitty-question{font-size:clamp(1.15rem,4.5vw,1.5rem);font-weight:normal;margin:.6rem 0 1rem}
+.kitty-option,.kitty-next{display:block;width:100%;padding:.75rem .65rem;min-height:44px;margin:.45rem 0;border:1px solid #bca17c;border-radius:.35rem;font:inherit;line-height:1.35;text-align:center;color:#6b282c;background:#fff5e2;cursor:pointer}
+.kitty-option:focus-visible,.kitty-next:focus-visible{outline:2px solid #6b282c;outline-offset:2px}
+.kitty-option:disabled{opacity:1;cursor:default}
+.kitty-option.correct{background:#d1dfc9;border-color:#587450;color:#29492d}
+.kitty-option.incorrect{background:#eac8bd;border-color:#a64e4a}
+.kitty-feedback{font-size:.92rem;margin:.75rem 0;color:#6b282c}
+.kitty-next{background:#6b282c;color:#fff4dc;border-color:#6b282c;margin-top:.85rem}
+.kitty-certificate{padding:1rem .7rem;border:3px double #aa8555;background:#f8ecd5}
+.kitty-certificate h3{margin:.5rem 0;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:normal;font-style:italic;line-height:1.15}
+.kitty-recipient{font-style:italic;color:#344b38}
+.kitty-score{font-size:2rem;margin:.4rem 0;color:#6b282c}
+.kitty-stamp{display:grid;place-items:center;width:3rem;height:3rem;margin:.8rem auto .3rem;border:2px solid #6b282c;border-radius:50%;font-size:1.35rem;transform:rotate(-12deg)}
+.kitty-signature{font-style:italic;color:#6b282c;font-size:.95rem;margin:.5rem 0}
+
+
+/* 9 dicembre — pacchetto da scartare */
+.cover-gift{position:relative;text-align:center;white-space:normal;line-height:1.35}
+.cover-stage{position:relative;isolation:isolate;width:min(100%,440px,calc(68vh * .724));margin:.4rem auto 0;aspect-ratio:360/497;overflow:hidden;border-radius:3px;box-shadow:0 .45rem 1.25rem #34231d66;background:#6c272b}
+.cover-magazine{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.cover-wrap{--tear:0;position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;overflow:hidden;touch-action:none;cursor:grab;isolation:isolate}
+.cover-wrap:disabled{cursor:wait}
+.cover-wrap:focus-visible{outline:3px solid #e8c99a;outline-offset:-5px}
+.cover-wrap.dragging{cursor:grabbing}
+.cover-paper{position:absolute;top:-.5%;bottom:-.5%;width:54%;z-index:1;transform-origin:center;transition:transform .75s cubic-bezier(.2,.7,.2,1);background-color:#792e34;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23dbc29a' stroke-width='1.1' stroke-linecap='round' opacity='.75'%3E%3Cpath d='M18 7v24M6 19h24M9 10l18 18M27 10L9 28M18 7l-4 4m4-4 4 4M6 19l4-4m-4 4 4 4M18 31l-4-4m4 4 4-4M30 19l-4-4m4 4-4 4M55 68q10-21 25-27m-20 19-1-8m5 3 8 1m-4-6-1-7m6 2 7 1'/%3E%3Ccircle cx='45' cy='37' r='1'/%3E%3Ccircle cx='32' cy='65' r='1'/%3E%3Ccircle cx='70' cy='13' r='1'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(110deg,#f9e5c70a 0 1px,transparent 1px 5px),linear-gradient(120deg,#6a242c,#87393c 52%,#69262e);box-shadow:inset 0 0 12px #32151866}
+.cover-paper.left{left:-1%;clip-path:polygon(0 0,100% 0,97% 12%,100% 23%,96% 33%,100% 43%,97% 54%,100% 65%,96% 77%,99% 87%,100% 100%,0 100%);transform:translateX(calc(-115% * var(--tear))) rotate(calc(-12deg * var(--tear)))}
+.cover-paper.right{right:-1%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,4% 87%,1% 77%,4% 65%,1% 54%,4% 43%,0 33%,3% 23%,0 12%);transform:translateX(calc(115% * var(--tear))) rotate(calc(12deg * var(--tear)))}
+.cover-ribbon{position:absolute;z-index:2;background:linear-gradient(90deg,#d9ba84,#a77b46 50%,#e0c397);border:1px solid #ead3a2aa;box-shadow:0 2px 6px #39201555;opacity:calc(1 - var(--tear));transition:opacity .4s ease,transform .6s ease}
+.cover-ribbon.vertical{left:45%;width:10%;top:0;bottom:0;transform:translateY(calc(-110% * var(--tear)))}
+.cover-ribbon.horizontal{top:45%;height:8%;left:0;right:0;transform:translateX(calc(110% * var(--tear)))}
+.cover-bow{position:absolute;z-index:3;left:50%;top:49%;width:16px;height:20px;border-radius:35%;background:#c9a46c;border:1px solid #edce98;transform:translate(-50%,-50%) scale(calc(1 - var(--tear)));opacity:calc(1 - var(--tear));transition:opacity .35s ease,transform .45s ease;box-shadow:0 2px 5px #39201566}
+.cover-bow::before,.cover-bow::after{content:"";position:absolute;top:-9px;width:42px;height:25px;border:6px solid #ccaa72;box-shadow:inset 0 0 3px #4e282788,0 1px 3px #39201555;background:#6a282a44}
+.cover-bow::before{right:7px;transform:rotate(21deg);border-radius:55% 65% 12% 65%}
+.cover-bow::after{left:7px;transform:rotate(-21deg);border-radius:65% 55% 65% 12%}
+.cover-wrap.dragging .cover-paper,.cover-wrap.dragging .cover-ribbon,.cover-wrap.dragging .cover-bow{transition:none}
+.cover-wrap.unwrapped{pointer-events:none}
+.cover-hint{margin:.85rem 0 0;font-size:.95rem;font-style:italic;color:#6b282c}
+.cover-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cover-wrap[hidden],.cover-hint[hidden],.surprise-content .seal-button[hidden]{display:none!important}
+
+
+/* 10 dicembre — Gratta & Miao */
+.scratch-ticket{position:relative;overflow:hidden;padding:.55rem;border-radius:.45rem;background:#244337;color:#f6e8c9;white-space:normal;text-align:center;line-height:1.45;box-shadow:0 .4rem 1rem #34231d45}
+.scratch-frame{position:relative;padding:clamp(.65rem,3vw,1.3rem);border:3px double #bca16c;border-radius:.2rem;background:radial-gradient(ellipse at 50% 0,#47645175,transparent 65%),repeating-linear-gradient(130deg,#ffffff06 0 1px,transparent 1px 5px)}
+.scratch-kicker,.scratch-serial{font:600 clamp(.56rem,2.4vw,.72rem)/1.4 system-ui,sans-serif;letter-spacing:.13em;color:#e3ca96;margin:.3rem 0}
+.scratch-heading{font:italic normal clamp(1.7rem,7vw,2.9rem)/1.1 Georgia,serif;color:#f9edcf;margin:.45rem 0}
+.scratch-edition{font-size:.76rem;letter-spacing:.12em;color:#e2c99a;margin:.35rem 0}
+.scratch-instructions{font-size:.9rem;margin:1rem auto;max-width:24rem}
+.scratch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,2vw,.65rem)}
+.scratch-cell{position:relative;isolation:isolate;aspect-ratio:1;border:2px solid #c6a96e;border-radius:.28rem;background:radial-gradient(#fff4d2,#d7b87a);box-shadow:0 .15rem .3rem #14291e88;overflow:hidden}
+.scratch-symbol{position:absolute;inset:0;display:grid;place-items:center}
+.scratch-symbol svg{width:72%;height:72%;fill:#6b282c}
+.scratch-foil{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;transition:opacity .35s ease}
+.scratch-foil.scratch-cleared{opacity:0}
+.scratch-number{position:absolute;left:.22rem;top:.15rem;z-index:2;color:#333d36;font:600 .65rem system-ui;pointer-events:none}
+.scratch-access{position:absolute;z-index:3;inset:0;opacity:0;pointer-events:none;color:#40251b;background:#f4dfaa;border:2px solid #6b282c;font-size:.8rem}
+.scratch-access:focus-visible,.scratch-access.scratch-access-visible{opacity:1;pointer-events:auto}
+.scratch-access[hidden],.scratch-prize[hidden],.scratch-foil[hidden]{display:none!important}
+.scratch-status{color:#ecd7a8;font-size:.8rem;margin:.9rem 0}
+.scratch-prize{position:relative;padding:1rem .6rem;margin:.65rem 0 1rem;border:3px double #8e632c;border-radius:.25rem;background:radial-gradient(ellipse at top,#fff4ce,#e7cb87 70%,#d0a259);color:#542a23;animation:scratchPrize .55s ease both}
+.scratch-prize .scratch-kicker{color:#704326}
+.scratch-prize-star{font-size:1.6rem;line-height:1;color:#956127}
+.scratch-prize-title{font:italic normal clamp(1.65rem,7vw,2.65rem)/1.15 Georgia,serif;margin:.3rem 0;color:#6b282c}
+.scratch-prize-copy{font-size:1rem;margin:.6rem 0}
+.scratch-validity{font-size:.78rem;font-style:italic;margin:.6rem 0 0}
+.scratch-serial{border-top:1px solid #bca16c75;padding-top:.7rem;margin-top:.7rem}
+.scratch-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.scratch-confetti-piece{position:absolute;left:var(--x);top:-15px;width:7px;height:12px;background:#d7ad58;opacity:0;animation:scratchFall 1.8s var(--d) ease-out both}
+.scratch-confetti-piece:nth-child(3n){background:#f6e8c9}.scratch-confetti-piece:nth-child(3n+1){background:#ab4f50}
+@keyframes scratchFall{0%{opacity:1;transform:translate(0,-10px) rotate(0)}100%{opacity:0;transform:translate(var(--drift),480px) rotate(var(--r))}}
+@keyframes scratchPrize{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.scratch-confetti{display:none}.scratch-prize,.scratch-foil{animation:none;transition:none}}
+
+
+/* Grattatura mobile: impedisce pan e scroll soltanto nell'area di gioco. */
+.scratch-grid,.scratch-cell,.scratch-foil{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
+.paper-dialog.scratch-touch-active{overflow:hidden;overscroll-behavior:none;touch-action:none}
+
+
+/* 11 dicembre — Super Miao Bros */
+.paper-dialog.miao-dialog{width:min(95vw,48rem);max-height:94vh;max-height:94dvh;padding:clamp(.65rem,3vw,1.65rem);overscroll-behavior:contain}
+.miao-dialog #surpriseTitle{font-size:clamp(1.35rem,5vw,2.1rem);margin:.1rem 2rem .55rem}
+.miao-dialog #surpriseKicker{font-size:.64rem;letter-spacing:.13em}
+.miao-dialog .surprise-body{margin:0;white-space:normal}
+.miao-game{position:relative;box-sizing:border-box;width:100%;max-width:42rem;margin:auto;border:3px double #cda87b;border-radius:10px;padding:clamp(.35rem,1.5vw,.75rem);background:#372f42;color:#f9e4cb;line-height:1.3;text-align:center;box-shadow:0 .45rem 1rem #2d203744;font-family:Georgia,serif}
+.miao-game *{box-sizing:border-box}
+.miao-hud{display:flex;justify-content:space-between;align-items:center;gap:.3rem;min-height:30px;margin:0 0 .45rem;padding:0 .15rem;font:700 clamp(.65rem,2.6vw,.9rem)/1.2 monospace;letter-spacing:.025em}
+.miao-hud-hearts{color:#ffb1b8;white-space:nowrap}
+.miao-hud-progress{color:#ebcfa7;font-size:.85em}
+.miao-sound{background:#54465a;color:#ffe4ba;border:1px solid #a48a83;border-radius:5px;width:32px;height:29px;font-size:1.05rem;padding:0;cursor:pointer}
+.miao-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:384/224;border:2px solid #bca08b;border-radius:4px;overflow:hidden;background:#5b526c}
+.miao-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.miao-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.12rem,1vw,.45rem);padding:clamp(.3rem,2vw,1rem);background:linear-gradient(180deg,#302b46de,#463549e9);color:#fff0d4}
+.miao-tag{margin:0;font:700 clamp(.43rem,1.75vw,.75rem)/1.1 monospace;letter-spacing:.1em;color:#ebc8a9}
+.miao-logo{margin:0;font:900 clamp(1.35rem,5.9vw,3rem)/.98 monospace;letter-spacing:-.06em;color:#ffdca5;text-shadow:2px 3px #a95f72,4px 5px #34283a}
+.miao-subtitle{margin:.12rem 0;color:#f6b6ba;font:700 clamp(.7rem,2.5vw,1.1rem)/1.1 monospace}
+.miao-intro{max-width:27rem;margin:.2rem 0;font-size:clamp(.65rem,2.55vw,1rem);line-height:1.23}
+.miao-start{border:2px solid #ffe6bc;background:#e8bc83;color:#442f40;border-radius:4px;padding:.55rem .9rem;box-shadow:0 3px #9b645e;font:900 clamp(.68rem,2.6vw,.95rem)/1 monospace;cursor:pointer;touch-action:manipulation}
+.miao-start:active{transform:translateY(2px);box-shadow:0 1px #9b645e}
+.miao-controls{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.65rem .1rem .25rem;touch-action:none;overscroll-behavior:none}
+.miao-arrows{display:flex;gap:.5rem;touch-action:none}
+.miao-key{display:grid;place-items:center;min-width:clamp(50px,16vw,76px);height:clamp(48px,15vw,65px);padding:.25rem;border:2px solid #e8c5a5;border-radius:9px;background:#65536c;color:#fff0da;font:900 1.25rem/1 monospace;box-shadow:0 4px #231f32;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.miao-jump{min-width:clamp(88px,29vw,140px);background:#a4596b;font-size:clamp(.8rem,3vw,1.05rem)}
+.miao-key.miao-pressed,.miao-key:active{background:#e5b583;color:#3b2e43;transform:translateY(3px);box-shadow:0 1px #231f32}
+.miao-key:focus-visible,.miao-start:focus-visible,.miao-sound:focus-visible{outline:2px solid #fff3bb;outline-offset:3px}
+.miao-tip{color:#e2c9bc;font-size:clamp(.65rem,2.45vw,.85rem);margin:.65rem .15rem .25rem}
+.miao-final{padding:1rem .55rem .65rem;background:linear-gradient(155deg,#674756,#483a52);margin-top:.55rem;border:1px solid #cda87b;border-radius:4px;animation:miao-reveal .45s ease both}
+.miao-final-title{margin:0;color:#ffdfa9;font:900 clamp(1rem,4vw,1.7rem)/1.2 monospace}
+.miao-final-text{font-size:clamp(.9rem,3.8vw,1.25rem);font-style:italic;line-height:1.35;margin:.7rem auto;max-width:26rem}
+.miao-reward{color:#ffb7bb;font-weight:bold;font-size:clamp(.8rem,3vw,1rem);margin:.5rem 0 .9rem}
+.miao-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.miao-game [hidden]{display:none!important}
+@keyframes miao-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:500px) and (orientation:landscape){.miao-dialog{padding:.35rem!important}.miao-dialog #surpriseTitle,.miao-dialog #surpriseKicker{display:none}.miao-game{max-width:32rem}.miao-stage{width:72%;margin:0 auto}.miao-controls{margin:.25rem 0}.miao-key{height:42px}.miao-tip{display:none}}
+@media(prefers-reduced-motion:reduce){.miao-final{animation:none}}
+
+html,body{margin:0;min-height:100%;background:#372f42;color:#f9e4cb;overflow-x:hidden}body{display:block;padding:clamp(.65rem,3vw,2rem);font-family:Georgia,serif}main{width:100%;max-width:44rem;margin:auto;text-align:center;padding:0}h1{font-size:clamp(1.3rem,5vw,2rem);margin:.1rem 0 .4rem;color:#ffdfa9}a{color:#f9e4cb} .standalone-back{display:block;margin:1.1rem auto;font-size:.85rem} .miao-stage{max-height:56dvh;aspect-ratio:384/224}.miao-canvas{object-fit:contain} @media(orientation:landscape) and (max-height:500px){body{padding:.2rem}h1{display:none}.miao-game{max-width:34rem}.miao-stage{width:72%;max-height:none;margin:auto}}
+</style></head><body><main><h1>11 dicembre · Super Miao Bros</h1><div id="game"></div><a class="standalone-back" href="./?preview=1">Torna al calendario</a></main><script>"use strict";
+function miaoEngine(){
+  const W=384,H=224,L=1512,G=186;
+  const ground=[[0,370],[418,784],[836,1196],[1246,L]];
+  const platforms=[[142,152,66],[255,134,64],[491,146,78],[648,124,70],[916,144,72],[1045,126,76],[1295,149,66]];
+  const hearts=[[87,166],[175,133],[309,115],[459,166],[682,105],[880,166],[1082,107],[1330,130]];
+  const checkpoints=[24,438,856,1264];
+  const signs=[[32,"CASA"],[454,"1 · TETTI"],[872,"2 · BOSCO"],[1270,"3 · IL TUO MIAO"]];
+  const s={x:24,y:G-24,vx:0,vy:0,grounded:true,facing:1,coyote:.1,buffer:0,held:false,collected:new Set(),checkpoint:0,time:0,falls:0,won:false,notice:0,flash:0,walk:0};
+  const reset=()=>{Object.assign(s,{x:checkpoints[s.checkpoint],y:G-24,vx:0,vy:0,grounded:true,coyote:.1,buffer:0,held:false,flash:.45});};
+  function step(dt,input){
+    if(s.won)return;
+    dt=Math.min(.04,Math.max(0,dt));s.time+=dt;s.notice=Math.max(0,s.notice-dt);s.flash=Math.max(0,s.flash-dt);
+    const dir=(input.right?1:0)-(input.left?1:0);
+    if(dir)s.facing=dir;
+    s.vx=dir*132;s.walk+=Math.abs(s.vx)*dt/11;
+    if(input.jump&&!s.held)s.buffer=.13;else s.buffer=Math.max(0,s.buffer-dt);
+    s.held=!!input.jump;
+    s.coyote=s.grounded?.11:Math.max(0,s.coyote-dt);
+    if(s.buffer>0&&s.coyote>0){s.vy=-315;s.grounded=false;s.coyote=0;s.buffer=0;}
+    const oldBottom=s.y+24;
+    s.x=Math.max(4,Math.min(L-20,s.x+s.vx*dt));
+    s.vy=Math.min(440,s.vy+760*dt);s.y+=s.vy*dt;s.grounded=false;
+    const surfaces=[...ground.map(([a,b])=>[a,G,b-a]),...platforms];
+    let landed=Infinity;
+    if(s.vy>=0)for(const [x,y,w] of surfaces){if(s.x+15>x&&s.x<x+w&&oldBottom<=y+.1&&s.y+24>=y)landed=Math.min(landed,y);}
+    if(landed<Infinity){s.y=landed-24;s.vy=0;s.grounded=true;}
+    if(s.grounded&&Math.abs(s.y+24-G)<1)for(let i=1;i<checkpoints.length;i++){if(s.x>=checkpoints[i]&&s.x<checkpoints[i]+110)s.checkpoint=Math.max(s.checkpoint,i);}
+    for(let i=0;i<hearts.length;i++){if(s.collected.has(i))continue;const [x,y]=hearts[i];if(Math.abs(s.x+8-x)<17&&Math.abs(s.y+12-y)<19){s.collected.add(i);if(input.onHeart)input.onHeart();}}
+    if(s.y>H+55){s.falls++;reset();}
+    if(s.x>1430&&s.grounded){if(s.collected.size>=6){s.won=true;}else{s.notice=2.5;s.x=Math.min(s.x,1450);}}
+  }
+  return {W,H,L,G,ground,platforms,hearts,checkpoints,signs,s,step,reset};
+}
+
+function renderSuperMiao(host,doc=document){
+  const game=miaoEngine(), {W,H,L,G,ground,platforms,hearts,signs,s}=game;
+  const win=doc.defaultView||window;
+  const modal=host.closest(".paper-dialog");
+  function el(tag,cls,txt){const e=doc.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+  const root=el("section","miao-game");
+  const hud=el("div","miao-hud");
+  const count=el("span","miao-hud-hearts","♥ 0 / 8"), progress=el("span","miao-hud-progress","01 · IL VIAGGIO"), sound=el("button","miao-sound","♫");sound.type="button";sound.setAttribute("aria-label","Attiva effetti sonori");sound.setAttribute("aria-pressed","false");
+  hud.append(count,progress,sound);
+  const stage=el("div","miao-stage");
+  const canvas=el("canvas","miao-canvas");canvas.width=W;canvas.height=H;canvas.setAttribute("aria-label","Super Miao Bros, un mondo innevato con piattaforme e cuori da raccogliere");
+  const overlay=el("div","miao-overlay");
+  const tag=el("p","miao-tag","11 DICEMBRE · GATTINI ARCADE");
+  const heading=el("h3","miao-logo","SUPER MIAO BROS");
+  const sub=el("p","miao-subtitle","La missione della gattina");
+  const intro=el("p","miao-intro","Attraversa il piccolo mondo di Natale, raccogli almeno 6 cuori su 8 e raggiungi il tuo gattino.");
+  const start=el("button","miao-start","INIZIA ▶");start.type="button";
+  overlay.append(tag,heading,sub,intro,start);
+  stage.append(canvas,overlay);
+  const controls=el("div","miao-controls");
+  const arrows=el("div","miao-arrows");
+  const left=el("button","miao-key","◀"),right=el("button","miao-key","▶"),jump=el("button","miao-key miao-jump","↑ SALTA");
+  [[left,"Sinistra"],[right,"Destra"],[jump,"Salta"]].forEach(([b,label])=>{b.type="button";b.setAttribute("aria-label",label);});
+  arrows.append(left,right);controls.append(arrows,jump);
+  const tip=el("p","miao-tip","Tieni premuta una freccia e salta. Se cadi, riparti dal punto più vicino.");
+  const announce=el("p","miao-sr");announce.setAttribute("role","status");
+  const final=el("div","miao-final");final.hidden=true;
+  const finalTitle=el("h3","miao-final-title","MISSIONE COMPIUTA!");
+  const finalText=el("p","miao-final-text","Non importa quanti livelli ci siano, il mio posto preferito resta sempre accanto a te.");
+  const reward=el("p","miao-reward","100 coccoline + 1 bacino immediato ♡");
+  const replay=el("button","miao-start","GIOCA ANCORA ↻");replay.type="button";
+  final.append(finalTitle,finalText,reward,replay);
+  root.append(hud,stage,controls,tip,final,announce);host.replaceChildren(root);
+  const ctx=canvas.getContext("2d");if(!ctx){intro.textContent="Il browser non supporta il gioco. Prova con Safari o Chrome.";start.disabled=true;return;}
+  ctx.imageSmoothingEnabled=false;
+  let mode="intro",raf=0,previous=0,acc=0,camera=0,ending=0,disposed=false,audio=null,sfx=false;
+  const held={left:new Set(),right:new Set(),jump:new Set()};const keys={ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right",ArrowUp:"jump",w:"jump",W:"jump"," ":"jump"};
+  const clear=()=>{for(const k in held)held[k].clear();[left,right,jump].forEach(b=>b.classList.remove("miao-pressed"));};
+  function tone(freq,duration=.09,delay=0){
+    if(!sfx||!audio)return;
+    try{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type="triangle";o.frequency.value=freq;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+duration+.01);}catch{}
+  }
+  sound.addEventListener("click",()=>{sfx=!sfx;sound.setAttribute("aria-pressed",String(sfx));sound.setAttribute("aria-label",sfx?"Disattiva effetti sonori":"Attiva effetti sonori");sound.textContent=sfx?"♪":"♫";if(sfx){try{audio||=new (win.AudioContext||win.webkitAudioContext)();audio.resume();tone(660);}catch{sfx=false;}}});
+  function bind(b,k){
+    const touchNative="ontouchstart" in win;
+    const down=(id)=>{if(mode!=="play")return;held[k].add(id);b.classList.add("miao-pressed");};
+    const up=(id)=>{held[k].delete(id);if(!held[k].size)b.classList.remove("miao-pressed");};
+    b.addEventListener("pointerdown",e=>{if(touchNative&&e.pointerType==="touch")return;e.preventDefault();down("p"+e.pointerId);try{b.setPointerCapture(e.pointerId);}catch{}});
+    for(const name of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(name,e=>{if(touchNative&&e.pointerType==="touch")return;up("p"+e.pointerId);});
+    b.addEventListener("touchstart",e=>{if(e.cancelable)e.preventDefault();for(const t of e.changedTouches)down("t"+t.identifier);},{passive:false});
+    for(const name of ["touchend","touchcancel"])b.addEventListener(name,e=>{if(e.cancelable)e.preventDefault();for(const t of e.changedTouches)up("t"+t.identifier);},{passive:false});
+    b.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+  }
+  bind(left,"left");bind(right,"right");bind(jump,"jump");
+  function keydown(e){const k=keys[e.key];if(mode!=="play"||!k)return;e.preventDefault();held[k].add("k"+e.key);}
+  function keyup(e){const k=keys[e.key];if(k)held[k].delete("k"+e.key);}
+  win.addEventListener("keydown",keydown);win.addEventListener("keyup",keyup);win.addEventListener("blur",clear);
+  function cleanup(){if(disposed)return;disposed=true;clear();win.cancelAnimationFrame(raf);win.removeEventListener("keydown",keydown);win.removeEventListener("keyup",keyup);win.removeEventListener("blur",clear);if(audio)audio.close().catch(()=>{});}
+  modal?.addEventListener("close",cleanup,{once:true});
+  function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h));}
+  function pixel(x,y,rows,pal,scale=1,flip=false){for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const c=pal[rows[j][i]];if(c)rect(x+(flip?rows[j].length-1-i:i)*scale,y+j*scale,scale,scale,c);}}
+  const cat=[".oo......oo.",".obo....obo.",".oboooooobo.","obbbbbbbbbbo","obwbbbbbbwbo","obkbbbbbbkbo","obbbbppbbbbo",".obbbbbbbbo.","..ooobbooo..","...obbbbo...","..obbbbbboo.","..obbbbbbbbo","..obbbbo..oo","..obbbbo....","..oo..oo...."];
+  const pal={o:"#40313c",b:"#e7ac83",w:"#fff7df",k:"#382b35",p:"#b95766"};
+  const other={...pal,b:"#b4a1bf",p:"#ce717b"};
+  const heart=[".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."];
+  function drawHeart(x,y,scale=2,color="#ed7b87"){pixel(x,y,heart,{r:color},scale);}
+  function catAt(x,y,kind,flip,walk=0){const sprite=cat.slice();if(walk%2===1)sprite[14]=".oo....oo...";pixel(x-3,y-3,sprite,kind==="other"?other:pal,2,flip);}
+  function tree(x,y,sz=1){rect(x-2*sz,y-8*sz,4*sz,8*sz,"#6b4c53");for(let j=0;j<3;j++){const w=(8+j*4)*sz;rect(x-w/2,y-(25-j*6)*sz,w,4*sz,"#325653");rect(x-w/2+sz,y-(25-j*6)*sz,w-2*sz,sz,"#d1e5d6");}rect(x-2*sz,y-29*sz,4*sz,5*sz,"#52716a");}
+  function house(x,y,w,h,variant){const roof=variant?"#805565":"#996875";rect(x,y-h,w,h,"#bc8d82");rect(x-4,y-h-5,w+8,5,roof);for(let n=0;n<5;n++)rect(x+n*2-2,y-h-5-n*3,w+4-n*4,4,roof);rect(x-4,y-h-6,w+8,2,"#f4dfd1");rect(x+w-9,y-h-16,4,10,"#6c4a59");rect(x+5,y-h+7,7,9,"#f8cb80");rect(x+w-12,y-h+7,7,9,"#f8cb80");rect(x+Math.floor(w/2)-4,y-15,8,15,"#765360");}
+  function text(txt,x,y,color="#fff4dd",size=8,align="left"){ctx.font="bold "+size+"px monospace";ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(txt,Math.floor(x),Math.floor(y));}
+  function draw(){
+    const t=s.time+ending;
+    const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,"#333951");grad.addColorStop(.58,"#8c7188");grad.addColorStop(1,"#e9b59f");ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    rect(302,22,23,23,"#f8dca9");rect(298,27,31,13,"#f8dca9");rect(307,18,13,31,"#f8dca9");rect(316,23,10,7,"#efd09d");
+    for(let i=0;i<42;i++){let x=((i*73+17)%W-camera*.06+W*20)%W,y=(i*37+9)%113;rect(x,y,i%7===0?2:1,1,i%3===0?"#fae4bb":"#b9b0c1");}
+    for(let i=-1;i<10;i++){let x=i*56-((camera*.17)%56),ht=22+(i*19+150)%44;rect(x,151-ht,40,ht+42,"#655c76");rect(x+7,145-ht,26,6,"#756781");}
+    for(let i=-1;i<12;i++){let x=i*43-((camera*.34)%43);if(Math.floor(camera/430)===1||Math.floor(camera/430)===2)tree(x,179,1.4);else house(x,181,31,25+((i+15)*13)%22,i%2===0);}
+    ctx.save();ctx.translate(-Math.floor(camera),0);
+    for(const [a,b] of ground){rect(a,G,b-a,H-G,"#554450");rect(a,G,b-a,7,"#ecdfcb");rect(a,G+7,b-a,3,"#aab4af");for(let x=a+4;x<b-4;x+=18){rect(x,G+15,9,3,"#766171");rect(x+7,G+29,6,2,"#786373");}}
+    for(const [x,y,w] of platforms){rect(x,y,w,9,"#775260");rect(x,y,w,3,"#f6dfc7");rect(x+2,y+9,w-4,2,"#4d4054");for(let j=7;j<w-5;j+=12)rect(x+j,y+5,4,2,"#ae7a7a");}
+    for(const [x,label] of signs){rect(x,G-22,3,22,"#76515c");rect(x-3,G-25,Math.max(35,label.length*5+5),10,"#594150");text(label,x,G-18,"#f7dcb6",6);}
+    for(let i=0;i<hearts.length;i++){if(s.collected.has(i))continue;const [x,y]=hearts[i];drawHeart(x-7,y-6+Math.round(Math.sin(t*4+i)*2));rect(x-4,y-4+Math.round(Math.sin(t*4+i)*2),2,2,"#ffc5bd");}
+    const gx=1467;rect(gx-20,G-49,42,49,"#654551");rect(gx-23,G-51,48,5,"#f2d4b8");rect(gx-18,G-45,38,43,"#b47a75");rect(gx-10,G-33,20,33,"#493c50");rect(gx-25,G-54,52,3,"#8a5764");drawHeart(gx-6,G-66,2,"#f2a0a4");
+    if(mode==="end"){const p=Math.min(1,ending/1.1);catAt(gx-30+18*p,G-24,"self",false);catAt(gx+8-12*p,G-24,"other",true);for(let i=0;i<6;i++)drawHeart(gx-16+i*7,G-35-((ending*18+i*9)%35),1,"#ffc0b6");}
+    else {catAt(gx+8,G-24,"other",true);if(s.flash===0||Math.floor(s.flash*25)%2===0)catAt(s.x,s.y,"self",s.facing<0,s.grounded&&s.vx?Math.floor(s.walk):0);}
+    ctx.restore();
+    for(let i=0;i<29;i++){let x=((i*79+Math.floor(t*4))%W+W)%W,y=(i*47+t*(5+i%3))%H;rect(x,y,1+(i%9===0?1:0),1,"#f8eadd");}
+    if(s.notice>0&&mode==="play"){rect(42,8,W-84,22,"#493844");text("Servono almeno 6 cuori! Torna indietro.",W/2,22,"#fff0ce",8,"center");}
+    if(mode==="intro"){rect(0,H-15,W,15,"#3e3442");text("ALESSIA  ·  PLAYER 01",W/2,H-5,"#f2d7ba",8,"center");}
+  }
+  function updateHud(){count.textContent="♥ "+s.collected.size+" / 8";progress.textContent=s.x<418?"01 · TETTI":s.x<836?"02 · VILLAGGIO":s.x<1246?"03 · BOSCO":"04 · CASA";}
+  function finish(){mode="end";ending=0;clear();controls.hidden=true;tip.hidden=true;announce.textContent="Missione compiuta, hai trovato il tuo gattino!";[523,659,784,1047].forEach((n,i)=>tone(n,.22,i*.11));}
+  function loop(now){if(disposed)return;const dt=previous?Math.min(.05,(now-previous)/1000):0;previous=now;
+    if(mode==="play"){
+      acc+=dt;while(acc>=1/120){game.step(1/120,{left:held.left.size>0,right:held.right.size>0,jump:held.jump.size>0,onHeart:()=>{tone(880);announce.textContent="Cuore raccolto!";}});acc-=1/120;if(s.won){finish();break;}}
+      camera=Math.max(0,Math.min(L-W,s.x-W*.38));updateHud();
+    }else if(mode==="end"){ending+=dt;camera=L-W;if(ending>1.3)final.hidden=false;}
+    draw();raf=win.requestAnimationFrame(loop);
+  }
+  function begin(){Object.assign(s,{x:24,y:G-24,vx:0,vy:0,grounded:true,facing:1,coyote:.1,buffer:0,held:false,checkpoint:0,time:0,falls:0,won:false,notice:0,flash:0,walk:0});s.collected.clear();mode="play";camera=0;ending=0;acc=0;clear();overlay.hidden=true;final.hidden=true;controls.hidden=false;tip.hidden=false;updateHud();announce.textContent="Partita iniziata.";}
+  start.addEventListener("click",begin);replay.addEventListener("click",begin);draw();raf=win.requestAnimationFrame(loop);
+}
+
+renderSuperMiao(document.querySelector("#game"));</script></body></html>

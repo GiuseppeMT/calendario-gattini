@@ -303,8 +303,8 @@ function mountMiaoGame(host) {
 function mountMiaogotchi(host) {
   const box=document.createElement("section");box.className="miaogotchi-embed";
   const frame=document.createElement("iframe");frame.className="miaogotchi-frame";frame.title="Miaogotchi — il tuo gattino fino a Natale";
-  frame.src="miaogotchi-12.html?embed=1&v=20261212-storybook2"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
-  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href="miaogotchi-12.html?v=20261212-storybook2"+(PREVIEW?"&preview=1":"");fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Apri in una pagina ↗";
+  frame.src="miaogotchi-12.html?embed=1&v=20261212-miaogotchi2"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
+  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href="miaogotchi-12.html?v=20261212-miaogotchi2"+(PREVIEW?"&preview=1":"");fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Apri in una pagina ↗";
   box.append(frame,fallback);host.replaceChildren(box);
   host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
 }

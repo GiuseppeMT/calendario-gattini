@@ -1,0 +1,242 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#e8d7b8"><title>Miaogotchi · Il calendario dei gattini</title><style>
+:root{color-scheme:light;--ink:#46362e;--cream:#fff6e2;--paper:#f5e6c8;--green:#466353;--rose:#a55762;--gold:#ab8150;--line:#c6a980;--shadow:#6c4a3720;font-family:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{background:#e8d7b8}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#fff2d6,#ecd8b9 80%);min-height:100vh;min-height:100dvh;font-size:15px}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;color:inherit}button:disabled{cursor:default;opacity:.53}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #a55762;outline-offset:3px}[hidden]{display:none!important}main{max-width:560px;margin:auto;padding:14px 12px 25px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}.brand{min-width:0}.eyebrow{font:700 9px/1.3 system-ui,sans-serif;letter-spacing:.13em;color:#87664a;text-transform:uppercase;margin:0 0 4px}h1{font-size:clamp(29px,8vw,42px);line-height:1;margin:0;color:#782e3e;font-weight:normal;font-style:italic;letter-spacing:-.05em}.coin-purse{padding:9px 10px;background:#fff2d7;border:1px solid var(--line);border-radius:9px;white-space:nowrap;font:bold 15px system-ui;color:#856033;box-shadow:0 2px 0 #d9bf95}.preview{font:600 10px system-ui;background:#ead4ae;border-radius:4px;padding:4px 7px;display:inline-block;margin:4px 0}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}.tab{min-height:46px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;border:1px solid #c5aa86;background:#f8ecd5;border-radius:7px;font:700 11px system-ui;color:#6b5343}.tab span{font-size:19px;line-height:1}.tab.active{background:#4b6556;color:#fff4d6;border-color:#466353;box-shadow:0 2px 0 #2f493c}.card{background:#fff5e0;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 3px 8px var(--shadow);margin-bottom:10px}.panel-title{font-size:22px;font-weight:normal;color:#752e3b;margin:0 0 6px}.small{font-size:12px;color:#7e6653;line-height:1.45;margin:5px 0}.section-label{font:700 10px system-ui;letter-spacing:.12em;color:#8b6a4b;margin:0 0 7px;text-transform:uppercase}
+.pet-device{padding:8px;border:2px solid #8e6e52;background:#b9a17c;border-radius:16px;box-shadow:0 4px 0 #8e6e52,0 6px 12px #634c3433;margin-bottom:12px}.device-top{display:flex;align-items:center;justify-content:space-between;padding:1px 5px 7px;color:#3e3d31;font:700 10px monospace;letter-spacing:.06em}.led{display:inline-block;width:7px;height:7px;background:#698c55;border-radius:50%;box-shadow:0 0 5px #b4e08a;margin-right:4px}.pet-scene{position:relative;isolation:isolate;aspect-ratio:1.7;min-height:190px;overflow:hidden;border:2px solid #655a42;border-radius:9px;background:linear-gradient(#eddfb6 0 74%,#b69471 74%);transition:background .35s}.pet-scene[data-night="true"]{background:linear-gradient(#5c5970 0 74%,#8c6b65 74%)}.wall-pattern{position:absolute;inset:0 0 26%;background:repeating-linear-gradient(90deg,transparent 0 30px,#a28b7120 30px 32px);pointer-events:none}.window{position:absolute;right:9%;top:12%;width:26%;height:44%;border:5px solid #a37b58;border-radius:45% 45% 5px 5px;background:#b5c8c0;overflow:hidden;box-shadow:0 3px #8d674e}.window:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#a37b58 47% 54%,transparent 54%),linear-gradient(transparent 46%,#a37b58 46% 54%,transparent 54%);z-index:2}.window:after{content:"☀";position:absolute;font-size:24px;color:#f8e6a0;left:15%;top:10%}.pet-scene[data-night=true] .window{background:#303c54}.pet-scene[data-night=true] .window:after{content:"☾";color:#f9ddad}.snow-dot{position:absolute;background:#fff8e4;width:3px;height:3px;box-shadow:14px 20px #fff8e4,-6px 36px #fff8e4,28px 8px #fff8e4,34px 46px #fff8e4;top:15px;left:24px;opacity:.8}.picture{position:absolute;left:10%;top:17%;width:13%;height:26%;background:#f5d9ad;border:3px double #956e4e;display:grid;place-items:center;color:#ab5861;font-size:24px;transform:rotate(-3deg)}.floor{position:absolute;inset:74% 0 0;background:repeating-linear-gradient(90deg,#6e503124 0 1px,transparent 1px 22px);border-top:2px solid #946f50}.pet-shadow{position:absolute;width:37%;height:9%;bottom:10%;left:31.5%;background:#654a3c30;border-radius:50%}.pet-touch{position:absolute;z-index:3;left:50%;bottom:9%;width:37%;height:67%;padding:0;background:none;border:0;transform:translateX(-50%);display:flex;align-items:end;justify-content:center;outline-offset:-3px!important}.cat-svg{width:100%;height:100%;overflow:visible;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #805a4930);animation:breathe 2.8s ease-in-out infinite;transform-origin:center 85%}.pet-scene[data-reaction="cuddle"] .cat-svg,.pet-scene[data-reaction="gift"] .cat-svg{animation:bounce .45s ease 3}.pet-scene[data-reaction="feed"] .cat-svg{animation:nom .3s ease 5}.pet-scene[data-reaction="clean"] .cat-svg{animation:wiggle .4s ease 4}.pet-scene[data-reaction="nap"] .cat-svg{animation:nap 1s ease-in-out 2}.pet-scene[data-reaction="nap"] .eyes{opacity:0}.pet-scene[data-reaction="nap"] .sleep-eyes{opacity:1}.sleep-eyes{opacity:0}.wearable{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:clamp(24px,8vw,42px);z-index:5;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 1px #67483855)}.pet-scene[data-accessory="scarf"] .wearable,.pet-scene[data-accessory="bell"] .wearable,.pet-scene[data-accessory="ribbon"] .wearable,.pet-scene[data-accessory="christmas"] .wearable{top:48%;font-size:clamp(20px,7vw,34px)}.pet-scene[data-accessory="glasses"] .wearable{top:29%;font-size:clamp(23px,7.5vw,36px)}.pet-scene[data-accessory="fish"] .wearable{top:63%;left:83%}.bubble{position:absolute;z-index:6;left:50%;top:5%;transform:translateX(-50%);max-width:82%;width:max-content;margin:0;padding:5px 9px;background:#fff7e2;border:1px solid #a98d65;border-radius:9px;color:#654736;font-size:12px;line-height:1.2;box-shadow:0 2px #96785533;pointer-events:none}.bubble:after{content:"";position:absolute;left:48%;bottom:-5px;width:7px;height:7px;background:#fff7e2;border-bottom:1px solid #a98d65;border-right:1px solid #a98d65;transform:rotate(45deg)}.decor{position:absolute;pointer-events:none;z-index:2}.decor-rug{bottom:4%;left:19%;width:62%;height:20%;background:repeating-linear-gradient(90deg,#b65f69 0 14px,#c97d82 14px 16px);border:3px double #ffe0ad;border-radius:50%;color:#f6d2a6;text-align:center;padding:2px;font-size:20px}.decor-plant{bottom:13%;left:7%;font-size:clamp(34px,10vw,50px)}.decor-lamp{right:7%;bottom:17%;font-size:40px;color:#edc980;text-shadow:0 0 12px #ffd886}.decor-pillow{bottom:10%;right:12%;font-size:40px;color:#fff5df;text-shadow:2px 2px #947a6a}.pet-identity{display:flex;justify-content:space-between;align-items:center;margin:8px 3px 0;gap:8px}.pet-name{font-size:19px;color:#423a31;font-weight:bold}.pet-level{font:700 11px monospace;color:#f6e8ca;background:#51634c;border-radius:5px;padding:4px 7px}.pet-age{font-size:11px;color:#4e4536;margin:2px 0 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin:9px 0}.stat-label{display:flex;justify-content:space-between;font:600 11px system-ui;gap:4px;margin-bottom:4px}.track{height:8px;border-radius:10px;background:#e6d3b1;overflow:hidden;border:1px solid #c8b18d}.track span{display:block;height:100%;border-radius:10px;background:#79906c;transition:width .25s}.track[data-low="true"] span{background:#bd775d}.stat:nth-child(2) .track:not([data-low=true]) span{background:#c47d86}.stat:nth-child(3) .track:not([data-low=true]) span{background:#b89a5d}.stat:nth-child(4) .track:not([data-low=true]) span{background:#739ba0}.care-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 7px}.care{background:#f5e5c7;border:1px solid #b99c76;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:58px;gap:4px;font:600 11px system-ui;box-shadow:0 2px #d5bd98}.care span{font-size:22px;line-height:1}.care:active,.primary:active{transform:translateY(1px);box-shadow:none}.quick-games{display:grid;grid-template-columns:1fr 1fr;gap:6px}.secondary{border:1px solid #b5a17e;background:#efe1c4;border-radius:7px;padding:9px 6px;min-height:41px;font:700 12px system-ui}.primary{width:100%;border:1px solid #365343;background:#4b6556;color:#fff5db;border-radius:8px;padding:11px 8px;min-height:42px;font:700 12px system-ui;box-shadow:0 2px #30493a}.primary:disabled{box-shadow:none;background:#d7c6a7;color:#665a47;border-color:#c5b493;opacity:1}.mission-top{display:flex;justify-content:space-between;gap:6px;align-items:center}.mission-title{font-size:21px;color:#752e3b;margin:3px 0 4px;font-weight:normal}.mission-story{font-size:13px;line-height:1.4;margin:0 0 8px}.gift-tag{display:inline-block;background:#f0d9b4;border:1px solid #d5b68b;border-radius:5px;padding:4px 7px;font:600 11px system-ui;margin:0 0 8px}.mission-progress{display:flex;align-items:center;gap:8px;font:700 11px system-ui}.mission-progress .track{flex:1;height:9px}.goals{display:grid;gap:4px;margin:8px 0 10px}.goal{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:5px;background:#f2e4cb;font:600 12px system-ui}.goal-mark{width:20px;text-align:center;color:#a06155}.goal-name{flex:1}.goal-count{font:700 11px monospace}.goal.complete{background:#e4ebd7;color:#426047}.goal.complete .goal-mark{color:#426047}.bond-row{display:flex;justify-content:space-between;font:700 11px system-ui;margin-bottom:5px}.bond-row+.track span{background:#bd7a7f}.name-form{display:flex;gap:5px;margin-top:8px}.name-form input{min-width:0;flex:1;background:#fff9ed;border:1px solid var(--line);border-radius:5px;padding:7px 9px;font-size:14px}.name-form button{border:1px solid var(--line);background:#eedab6;border-radius:5px;padding:5px 9px;font:600 11px system-ui}.day-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}.day-tile{min-height:54px;border:1px solid #c6ac83;background:#f5e6ca;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.day-tile strong{font:700 17px monospace}.day-tile span{font-size:15px}.day-tile.done{background:#dbe6ce;color:#466353}.day-tile.chosen{outline:2px solid #a55762;outline-offset:1px}.day-tile:disabled{opacity:.42}.items{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.closet-item,.shop-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;border:1px solid #c6ac83;border-radius:7px;background:#f4e5c9;padding:5px;font:600 10px/1.2 system-ui;text-align:center}.item-icon{font-size:26px;line-height:1.1}.closet-item small,.shop-item small{font-size:9px;color:#795f49}.closet-item.equipped{border:2px solid #658364;background:#e0e9d4}.shop-name{font-weight:700}.game-list{display:grid;gap:8px}.game-choice{display:flex;align-items:center;text-align:left;gap:10px;background:#f3e3c5;border:1px solid #c6aa80;border-radius:9px;padding:10px}.game-choice>span{font-size:32px}.game-choice strong{display:block;font:700 14px system-ui;color:#694536}.game-choice small{font-size:12px;color:#846a51}.game-head{display:flex;justify-content:space-between;align-items:center;gap:5px}.close-game{width:32px;height:32px;border:1px solid var(--line);border-radius:5px;background:#f1dfbf;font-size:20px}.mini-hud{display:flex;justify-content:space-between;margin:9px 0;font:700 12px monospace;color:#476052}.pond{position:relative;aspect-ratio:1.6;border:3px double #729294;border-radius:12px;overflow:hidden;background:repeating-radial-gradient(ellipse at 20% 40%,#9fbeb6 0 15px,#abc8bc 16px 21px,#98b9b0 22px 27px);touch-action:none}.fish-target{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border:1px solid #5b807d;border-radius:50%;font-size:28px;background:#e9e9c6;box-shadow:0 3px 0 #678b88;touch-action:none}.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:7px 0 12px}.memory-card{height:clamp(54px,16vw,84px);border:2px solid #9a745b;border-radius:7px;background:#a35b65;color:#fff1cf;font-size:26px;font-weight:bold;box-shadow:0 2px #75414d}.memory-card.flipped{background:#f6e8c9;color:#6f4a49}.memory-card.matched{background:#dce7cf;color:#49664e;opacity:1;box-shadow:none}.game-result{font:600 12px/1.4 system-ui;color:#48634e;min-height:18px;margin:8px 0}.save-status{text-align:center;color:#806950;font:11px/1.4 system-ui;margin:10px 0}.return-link{display:block;text-align:center;color:#824451;font-size:12px;margin:8px 0}.toast{position:fixed;z-index:20;bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;background:#4b6556;color:#fff3d4;border:2px solid #cfb887;padding:12px 16px;border-radius:9px;box-shadow:0 4px 12px #42342750;font:700 12px system-ui}.final-card{text-align:center;background:linear-gradient(#fff5dc,#eed8ad);border:2px double #b29055}.final-card h2{color:#853846;font-size:24px;font-weight:normal;margin:6px 0}.final-card p{font-size:14px;line-height:1.5}.final-star{font-size:36px;color:#a77d3b}@keyframes breathe{50%{transform:scaleY(.96)}}@keyframes bounce{50%{transform:translateY(-9px) scale(1.02)}}@keyframes nom{50%{transform:scaleX(1.04) scaleY(.95)}}@keyframes wiggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}@keyframes nap{50%{transform:scaleY(.9) rotate(-3deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:350px){main{padding:8px}.card{padding:9px}.care-grid{gap:4px}.care{font-size:10px}.tab{font-size:10px}.pet-scene{min-height:175px}.items{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main>
+<header class="masthead"><div class="brand"><p class="eyebrow">12–24 dicembre · Gattini pocket club</p><h1>Miaogotchi</h1><span class="preview" id="previewTag" hidden>ANTEPRIMA · SALVATAGGIO DI PROVA</span></div><div class="coin-purse" aria-label="Monete di gioco">◈ <span id="coins">8</span></div></header>
+<nav class="tabs" aria-label="Sezioni del gioco" role="tablist">
+<button class="tab active" id="tab-home" role="tab" aria-selected="true"><span>⌂</span>Casetta</button><button class="tab" id="tab-games" role="tab" aria-selected="false"><span>♣</span>Giochi</button><button class="tab" id="tab-closet" role="tab" aria-selected="false"><span>✿</span>Armadio</button><button class="tab" id="tab-journal" role="tab" aria-selected="false"><span>▤</span>Diario</button></nav>
+<section id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+<div class="pet-device"><div class="device-top"><span><i class="led"></i> MIAOGOTCHI™</span><span>POCKET PET · 2026</span></div><div class="pet-scene" id="petScene"><div class="wall-pattern"></div><div class="window"><i class="snow-dot"></i></div><div class="picture">♡</div><div class="floor"></div><div class="decor decor-rug" id="decor-rug" hidden>♡ ♡ ♡</div><div class="decor decor-plant" id="decor-plant" hidden>🪴</div><div class="decor decor-lamp" id="decor-lamp" hidden>✦</div><div class="decor decor-pillow" id="decor-pillow" hidden>☁</div><div class="pet-shadow"></div><button id="petTouch" class="pet-touch" aria-label="Accarezza il gattino"><svg class="cat-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#573e37" d="M66 58h13v-9h9v17H79v15H66z"/><path fill="#c18468" d="M69 61h14V52h3v11H77v15h-8z"/>
+<path fill="#573e37" d="M28 52h43v9h7v24h-8v8H29v-7h-8V63h7z"/><path fill="#dca47c" d="M31 55h37v9h7v18h-8v8H32v-8h-8V65h7z"/><path fill="#f3d9b6" d="M41 67h18v6h6v12H35V73h6z"/>
+<path fill="#573e37" d="M22 6h12v8h9v6h14v-6h9V6h12v13h7v29h-6v10H68v5H32v-5H21V48h-6V19h7z"/>
+<path fill="#dca47c" d="M25 10h6v8h10v5h18v-5h10v-8h6v12h7v24h-6v9H65v5H35v-5H24v-9h-6V22h7z"/>
+<path fill="#aa6565" d="M26 14h4v11h-7v-4h3zm44 0h4v7h3v4h-7z"/>
+<path fill="#c18969" d="M42 24h6v7h-6zm10 0h6v7h-6zm-20 1h5v5h-5zm31 0h5v5h-5z"/>
+<path fill="#f5dbb9" d="M29 43h14v-4h14v4h14v8h-9v5H38v-5h-9z"/>
+<g class="eyes" fill="#46332e"><rect x="30" y="34" width="7" height="9"/><rect x="63" y="34" width="7" height="9"/><rect fill="#fff5df" x="31" y="35" width="2" height="3"/><rect fill="#fff5df" x="64" y="35" width="2" height="3"/></g>
+<g class="sleep-eyes" fill="#46332e"><path d="M28 39h3v2h5v-2h3v2h-3v2h-5v-2h-3zM61 39h3v2h5v-2h3v2h-3v2h-5v-2h-3z"/></g>
+<path fill="#a65c67" d="M47 43h6v4h-6z"/><path fill="#654039" d="M49 47h2v4h-2zm-6 2h6v2h-6zm8 0h6v2h-6z"/><path fill="#e1a09a" d="M23 45h7v4h-7zm47 0h7v4h-7z"/><path fill="#573e37" d="M33 87h3v5h-3zm31 0h3v5h-3z"/>
+</svg><span id="wearable" class="wearable" hidden></span></button><p class="bubble" id="bubble" aria-live="polite">Miao! ♡</p></div><div class="pet-identity"><div><div id="petName" class="pet-name">Miao</div><p class="pet-age" id="petAge">Un piccolo nuovo amico</p></div><span class="pet-level" id="petLevel">LV. 1</span></div></div>
+<div class="card"><p class="section-label">Prenditi cura di me</p><div class="stats"><div class="stat"><div class="stat-label"><span>🐟 Pancino</span><b id="val-food">—</b></div><div class="track" role="progressbar" aria-label="Pancino" aria-valuemin="0" aria-valuemax="100"><span id="bar-food"></span></div></div><div class="stat"><div class="stat-label"><span>♡ Felicità</span><b id="val-joy">—</b></div><div class="track" role="progressbar" aria-label="Felicità" aria-valuemin="0" aria-valuemax="100"><span id="bar-joy"></span></div></div><div class="stat"><div class="stat-label"><span>☾ Energia</span><b id="val-energy">—</b></div><div class="track" role="progressbar" aria-label="Energia" aria-valuemin="0" aria-valuemax="100"><span id="bar-energy"></span></div></div><div class="stat"><div class="stat-label"><span>✦ Pulizia</span><b id="val-clean">—</b></div><div class="track" role="progressbar" aria-label="Pulizia" aria-valuemin="0" aria-valuemax="100"><span id="bar-clean"></span></div></div></div><div class="care-grid"><button class="care" id="care-feed"><span>🐟</span>Pappa</button><button class="care" id="care-cuddle"><span>♡</span>Coccole</button><button class="care" id="care-clean"><span>✦</span>Spazzola</button><button class="care" id="care-nap"><span>☾</span>Pisolino</button></div><div class="quick-games"><button class="secondary" id="quickPlay">🐠 Pesca miao</button><button class="secondary" id="quickMemory">▦ Memory</button></div></div>
+<div class="card" id="missionCard"><div class="mission-top"><p class="section-label" id="missionDate"></p></div><h2 class="mission-title" id="missionTitle"></h2><p class="mission-story" id="missionStory"></p><span class="gift-tag" id="missionGift"></span><div class="mission-progress"><div class="track"><span id="missionFill"></span></div><span id="missionProgress"></span></div><div id="goals" class="goals"></div><button class="primary" id="claim" disabled>Completa le attività per aprirlo</button><p id="missionHint" class="small"></p></div>
+<div class="card"><div class="bond-row"><span>Il nostro legame</span><span id="bond"></span></div><div class="track"><span id="bondFill"></span></div><form class="name-form" id="nameForm"><input maxlength="20" id="nameInput" aria-label="Nome del gattino" placeholder="Dagli un nome"><button type="submit">Rinomina</button></form></div>
+<section class="card final-card" id="christmasFinal" hidden><div class="final-star">✦</div><h2>Buon Natale, gattina!</h2><p>Hai fatto crescere il nostro piccolo Miaogotchi con tutte le tue coccole. La cosa più bella, però, è che ogni giorno possiamo prenderci cura l'uno dell'altra, anche fuori da questo piccolo mondo.</p><p><strong>Ti voglio bene. Il tuo gattino ♡</strong></p><p id="allFinal" hidden>🏆 Hai raccolto tutti i 13 regali: legame leggendario!</p></section>
+</section>
+<section id="panel-games" role="tabpanel" aria-labelledby="tab-games" hidden><div class="card"><h2 class="panel-title">La sala giochi</h2><p class="small">Vinci monete, fai felice il tuo gattino e completa le missioni.</p><div class="game-list"><button class="game-choice" id="fishGame"><span>🐠</span><div><strong>Pesca miao</strong><small>Record: <span id="bestFish"></span></small></div></button><button class="game-choice" id="memoryGame"><span>▦</span><div><strong>Memory dei gattini</strong><small>Record: <span id="bestMemory"></span></small></div></button></div></div><div class="card" id="gameBox" hidden><div class="game-head"><h2 class="panel-title" id="gameTitle"></h2><button class="close-game" id="closeGame" aria-label="Chiudi minigioco">×</button></div><p class="small" id="gameDesc"></p><div id="gameArea"></div><p class="game-result" id="gameResult" role="status"></p></div></section>
+<section id="panel-closet" role="tabpanel" aria-labelledby="tab-closet" hidden><div class="card"><h2 class="panel-title">L'armadio dei gattini</h2><p class="small">Indossa i regali ricevuti con le missioni quotidiane.</p><div id="accessories" class="items"></div></div><div class="card"><h2 class="panel-title">Bottega della casetta</h2><p class="small">Usa le monete guadagnate giocando. Nessun acquisto reale!</p><div class="items" id="shopItems"></div></div></section>
+<section id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" hidden><div class="card"><h2 class="panel-title">Il diario di dicembre</h2><p class="small" id="journalCount"></p><div id="dayGrid" class="day-grid"></div><p class="small">Ogni giorno sblocca una nuova missione e un nuovo regalino. Tocca una data disponibile per giocare o recuperare una missione.</p></div></section>
+<p id="saveStatus" class="save-status"></p><a id="returnLink" class="return-link" href="./">Torna al calendario dei gattini</a><div id="rewardToast" class="toast" role="status" hidden></div></main><script>function miaogotchiModel(){
+  const missions=[
+    {day:12,title:"Una nuova famiglia",story:"Oggi nasce il tuo piccolo Miaogotchi. Fagli sentire che è a casa.",goals:{feed:1,cuddle:1,play:1},gift:"bow",giftName:"Fiocco di velluto"},
+    {day:13,title:"Colazione da gattini",story:"Un buon risveglio comincia con un pancino pieno.",goals:{feed:2,clean:1,cuddle:1},gift:"scarf",giftName:"Sciarpa rossa"},
+    {day:14,title:"Il pescatore di stelle",story:"Il laghetto è pieno di pesciolini. È tempo di giocare!",goals:{play:2,feed:1,cuddle:1},gift:"fish",giftName:"Pesciolino d'oro"},
+    {day:15,title:"Un pomeriggio di coccole",story:"Fuori fa freddo, ma qui dentro si sta benissimo.",goals:{cuddle:2,nap:1,clean:1},gift:"flower",giftName:"Fiorellino"},
+    {day:16,title:"Piccolo esploratore",story:"Un'altra avventura per il tuo gattino coraggioso.",goals:{play:2,nap:1,feed:1},gift:"hat",giftName:"Cappello da esploratore"},
+    {day:17,title:"Giorno di bellezza",story:"Spazzola il pelo e prepara il piccolo miao per la festa.",goals:{clean:2,cuddle:1,feed:1},gift:"ribbon",giftName:"Nastro di seta"},
+    {day:18,title:"Sogni di zucchero",story:"Un pisolino, una storia e qualche coccola prima di dormire.",goals:{nap:2,cuddle:1,play:1},gift:"moon",giftName:"Lunetta"},
+    {day:19,title:"La memoria dei gattini",story:"Allenate la memoria insieme: ogni ricordo è prezioso.",goals:{memory:1,play:1,cuddle:1},gift:"glasses",giftName:"Occhialini"},
+    {day:20,title:"Preparativi di Natale",story:"La casetta comincia a profumare di biscotti e cannella.",goals:{feed:2,clean:1,play:1},gift:"bell",giftName:"Campanellino"},
+    {day:21,title:"La notte più lunga",story:"Una stella illumina la casetta del piccolo miao.",goals:{nap:1,cuddle:2,memory:1},gift:"star",giftName:"Stella d'inverno"},
+    {day:22,title:"Il grande gioco",story:"Una doppia sfida prima della vigilia.",goals:{play:2,memory:1,feed:1},gift:"crown",giftName:"Coroncina"},
+    {day:23,title:"Quasi Natale",story:"Manca pochissimo: prepariamo il gattino per domani!",goals:{clean:1,feed:1,nap:1,cuddle:2},gift:"santa",giftName:"Cappellino di Natale"},
+    {day:24,title:"Il nostro piccolo Natale",story:"Tutte le coccole, le avventure e le giornate insieme ci hanno portati qui.",goals:{feed:1,cuddle:1,clean:1,nap:1,play:1},gift:"christmas",giftName:"Cuore di Natale"}
+  ];
+  const actions={feed:{name:"Pappa",icon:"🐟",stat:"food",gain:22,xp:3,coins:1,msg:"Miao! Che bontà."},cuddle:{name:"Coccole",icon:"♡",stat:"joy",gain:20,xp:3,coins:1,msg:"Prrrr… ancora un pochino!"},clean:{name:"Spazzola",icon:"✦",stat:"clean",gain:28,xp:3,coins:1,msg:"Che bel pelo morbido!"},nap:{name:"Pisolino",icon:"☾",stat:"energy",gain:28,xp:3,coins:1,msg:"Zzz… sogni di pesciolini."},play:{name:"Pesca",icon:"🐠",stat:"joy",gain:24,xp:8,coins:5,msg:"Che pescata, miao!"},memory:{name:"Memory",icon:"▦",stat:"joy",gain:24,xp:8,coins:5,msg:"Che memoria da gattino!"}};
+  const shop=[{id:"rug",name:"Tappeto a cuori",cost:18,desc:"Un angolino morbidissimo."},{id:"plant",name:"Pianta della fortuna",cost:22,desc:"Una fogliolina per la casetta."},{id:"lamp",name:"Lampada di stelle",cost:26,desc:"Un piccolo cielo in casa."},{id:"pillow",name:"Cuscino nuvola",cost:30,desc:"Per i sogni più dolci."}];
+  const clamp=(n,min=0,max=100)=>Math.min(max,Math.max(min,n));
+  function dateInfo(now=Date.now()){
+    const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date(now)).map(x=>[x.type,Number(x.value)]));
+    const day=p.year>2026?24:p.year<2026||p.month<12?11:Math.min(24,p.day);
+    return {day,hour:p.hour,key:[p.year,p.month,p.day].join("-")};
+  }
+  function fresh(now=Date.now()){return {v:1,name:"Miao",stats:{food:76,joy:80,energy:83,clean:85},xp:0,coins:8,last:now,counts:{},claimed:[],owned:[],equipped:"",room:[],bestFish:0,bestMemory:0,visits:[],actions:0};}
+  function normalize(raw,now=Date.now()){
+    if(!raw||raw.v!==1)return fresh(now);
+    const s={...fresh(now),...raw};s.name=String(s.name||"Miao").slice(0,20);
+    s.stats={...fresh(now).stats,...s.stats};
+    for(const k of Object.keys(s.stats))s.stats[k]=clamp(Number(s.stats[k])||0);
+    for(const k of ["xp","coins","bestFish","bestMemory","actions"])s[k]=Math.max(0,Math.floor(Number(s[k])||0));
+    for(const k of ["claimed","owned","room","visits"])s[k]=Array.isArray(s[k])?[...new Set(s[k])]:[];
+    s.claimed=s.claimed.filter(d=>missions.some(m=>m.day===d));
+    s.owned=s.owned.filter(id=>missions.some(m=>m.gift===id)||shop.some(x=>x.id===id));
+    s.room=s.room.filter(id=>s.owned.includes(id)&&shop.some(x=>x.id===id));
+    if(!s.owned.includes(s.equipped))s.equipped="";
+    s.counts=s.counts&&typeof s.counts==="object"?s.counts:{};
+    s.last=Number.isFinite(s.last)?s.last:now;return s;
+  }
+  function tick(s,now=Date.now()){
+    const hours=Math.min(48,Math.max(0,(now-s.last)/3600000));
+    if(hours<=0)return s;
+    const rates={food:2.1,joy:1.5,energy:.7,clean:1.1};
+    for(const k in rates)s.stats[k]=Math.max(25,s.stats[k]-hours*rates[k]);
+    s.last=now;return s;
+  }
+  function mission(day){return missions.find(m=>m.day===day);}
+  function progress(s,day){const m=mission(day);if(!m)return {done:0,total:0,complete:false};const c=s.counts[day]||{};let done=0,total=0;for(const k in m.goals){total+=m.goals[k];done+=Math.min(m.goals[k],Number(c[k])||0);}return {done,total,complete:done===total};}
+  function available(day,maxDay){return Number.isInteger(day)&&day>=12&&day<=Math.min(24,maxDay);}
+  function care(s,k,day,maxDay,now=Date.now(),score=0){
+    if(!actions[k]||!available(day,maxDay))return false;
+    if(k==="play"&&score<6||k==="memory"&&score<4)return false;
+    tick(s,now);
+    const a=actions[k];s.stats[a.stat]=clamp(s.stats[a.stat]+a.gain);
+    if(k==="feed")s.stats.joy=clamp(s.stats.joy+4);
+    if(k==="cuddle")s.stats.energy=clamp(s.stats.energy+3);
+    if(k==="nap")s.stats.joy=clamp(s.stats.joy+3);
+    if(k==="play"||k==="memory")s.stats.energy=Math.max(25,s.stats.energy-5);
+    s.xp+=a.xp;s.coins+=a.coins;s.actions++;
+    const c=s.counts[day]||(s.counts[day]={});c[k]=(Number(c[k])||0)+1;
+    if(k==="memory")c.play=(Number(c.play)||0)+1;
+    if(k==="play")s.bestFish=Math.max(s.bestFish,score);
+    if(k==="memory")s.bestMemory=Math.max(s.bestMemory,score);
+    const key=dateInfo(now).key;if(!s.visits.includes(key))s.visits.push(key);
+    return true;
+  }
+  function claim(s,day,maxDay){
+    if(!available(day,maxDay)||s.claimed.includes(day)||!progress(s,day).complete)return false;
+    const m=mission(day);s.claimed.push(day);if(!s.owned.includes(m.gift))s.owned.push(m.gift);s.equipped=m.gift;s.xp+=20;s.coins+=10;return true;
+  }
+  function buy(s,id){const x=shop.find(x=>x.id===id);if(!x||s.owned.includes(id)||s.coins<x.cost)return false;s.coins-=x.cost;s.owned.push(id);s.room.push(id);return true;}
+  function equip(s,id){if(id===""||s.owned.includes(id)&&missions.some(m=>m.gift===id)){s.equipped=id;return true;}return false;}
+  function roomToggle(s,id){if(!s.owned.includes(id)||!shop.some(x=>x.id===id))return false;s.room=s.room.includes(id)?s.room.filter(x=>x!==id):[...s.room,id];return true;}
+  function level(s){return 1+Math.floor(s.claimed.length/2)+Math.floor(Math.min(80,s.xp-s.claimed.length*20)/40);}
+  return {missions,actions,shop,dateInfo,fresh,normalize,tick,mission,progress,available,care,claim,buy,equip,roomToggle,level};
+}
+
+function runMiaogotchi(){
+  "use strict";
+  const M=miaogotchiModel();
+  const params=new URLSearchParams(location.search),preview=params.get("preview")==="1",embedded=params.get("embed")==="1";
+  const key="miaogotchi-2026-v1-"+(preview?"preview":"real");
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+  let persistent=true,state;
+  try{state=M.normalize(JSON.parse(localStorage.getItem(key)||"null"));}catch(e){state=M.fresh();persistent=false;}
+  function save(){try{localStorage.setItem(key,JSON.stringify(state));persistent=true;}catch(e){persistent=false;}$("saveStatus").textContent=persistent?"Progressi salvati su questo dispositivo.":"Salvataggio non disponibile in questo browser.";}
+  const today=()=>M.dateInfo();
+  const maxDay=()=>preview?24:today().day;
+  let selected=Math.max(12,today().day),tab="home",reaction="",reactionTimer=0,activeGame=null;
+  if(!M.available(selected,maxDay()))selected=12;
+  if(preview)$("previewTag").hidden=false;
+  if(embedded)$("returnLink").hidden=true;
+  const symbols={bow:"🎀",scarf:"🧣",fish:"🐟",flower:"🌸",hat:"🧢",ribbon:"🎗️",moon:"☾",glasses:"👓",bell:"🔔",star:"★",crown:"♛",santa:"🎅",christmas:"♥",rug:"▧",plant:"🪴",lamp:"✦",pillow:"☁"};
+  const labels={food:"Pancino",joy:"Felicità",energy:"Energia",clean:"Pulizia"};
+  function feedback(msg,kind="cuddle"){
+    reaction=kind;$("bubble").textContent=msg;$("petScene").dataset.reaction=kind;
+    clearTimeout(reactionTimer);reactionTimer=setTimeout(()=>{reaction="";$("petScene").dataset.reaction="";renderPet();},2200);
+  }
+  function renderPet(){
+    const scene=$("petScene"),info=today(),night=info.hour>=19||info.hour<7;
+    scene.dataset.night=String(night);scene.dataset.accessory=state.equipped;
+    const mood=Object.values(state.stats).reduce((a,b)=>a+b,0)/4;
+    if(!reaction){$("bubble").textContent=mood>=85?"Prrrr… sono felice!":state.stats.food<45?"Un pesciolino, miao?":state.stats.energy<45?"Un pisolino sarebbe perfetto.":state.stats.clean<45?"Mi spazzoli il pelo?":state.stats.joy<45?"Giochiamo insieme?":night?"Buonasera, gattina ♡":"Miao! Che bello vederti ♡";}
+    $("petName").textContent=state.name;$("nameInput").value=state.name;
+    $("petLevel").textContent="LV. "+M.level(state);$("coins").textContent=state.coins;
+    $("wearable").textContent=symbols[state.equipped]||"";
+    $("wearable").hidden=!state.equipped;
+    for(const item of M.shop)$("decor-"+item.id).hidden=!state.room.includes(item.id);
+    for(const k of Object.keys(labels)){
+      const n=Math.round(state.stats[k]);$("bar-"+k).style.width=n+"%";$("val-"+k).textContent=n+"%";$("bar-"+k).parentNode.setAttribute("aria-valuenow",String(n));$("bar-"+k).parentNode.dataset.low=String(n<45);
+    }
+    $("bond").textContent=state.claimed.length+" / 13";$("bondFill").style.width=(state.claimed.length/13*100)+"%";
+    $("petAge").textContent=state.claimed.length>=13?"Legame leggendario":state.claimed.length>=9?"Amici inseparabili":state.claimed.length>=5?"Compagni di avventure":state.claimed.length>=2?"Il legame cresce":"Un piccolo nuovo amico";
+  }
+  function renderMission(){
+    const m=M.mission(selected),p=M.progress(state,selected),unlocked=M.available(selected,maxDay());
+    $("missionDate").textContent=selected+" DICEMBRE · "+(state.claimed.includes(selected)?"COMPLETATA":"MISSIONE "+String(selected-11).padStart(2,"0"));
+    $("missionTitle").textContent=m.title;$("missionStory").textContent=m.story;
+    $("missionGift").textContent=(symbols[m.gift]||"✦")+" "+m.giftName;
+    $("missionProgress").textContent=p.done+" / "+p.total;$("missionFill").style.width=(p.total?p.done/p.total*100:0)+"%";
+    const list=$("goals");list.replaceChildren();
+    for(const k of Object.keys(m.goals)){
+      const total=m.goals[k],n=Math.min(total,Number(state.counts[selected]?.[k])||0),r=el("div","goal"+(n>=total?" complete":""));
+      r.append(el("span","goal-mark",n>=total?"✓":M.actions[k].icon),el("span","goal-name",M.actions[k].name),el("span","goal-count",n+" / "+total));list.append(r);
+    }
+    const b=$("claim");b.disabled=!unlocked||!p.complete||state.claimed.includes(selected);
+    b.textContent=state.claimed.includes(selected)?"Regalo ricevuto ✓":p.complete?"Apri il regalo 🎁":"Completa le attività per aprirlo";
+    $("missionHint").textContent=preview?"Modalità test: puoi provare tutte le giornate.":"Puoi recuperare le missioni passate, senza perdere i tuoi progressi.";
+    $("christmasFinal").hidden=!state.claimed.includes(24);
+    $("allFinal").hidden=state.claimed.length!==13;
+  }
+  function renderJournal(){
+    const grid=$("dayGrid");grid.replaceChildren();
+    for(const m of M.missions){
+      const b=el("button","day-tile"+(state.claimed.includes(m.day)?" done":"")+(selected===m.day?" chosen":""));
+      b.type="button";b.disabled=!M.available(m.day,maxDay());b.setAttribute("aria-label",m.day+" dicembre, "+m.title+(b.disabled?", bloccato":state.claimed.includes(m.day)?", completata":""));
+      b.append(el("strong","",String(m.day)),el("span","",b.disabled?"🔒":state.claimed.includes(m.day)?"✓":symbols[m.gift]||"✦"));
+      b.addEventListener("click",()=>{selected=m.day;renderMission();renderJournal();switchTab("home");$("missionCard").scrollIntoView({block:"nearest",behavior:"smooth"});});grid.append(b);
+    }
+    $("journalCount").textContent=state.claimed.length+" di 13 regali ricevuti";
+  }
+  function renderCloset(){
+    const list=$("accessories");list.replaceChildren();
+    const bare=el("button","closet-item"+(!state.equipped?" equipped":""));bare.type="button";bare.append(el("span","item-icon","🐱"),el("span","","Senza accessori"));bare.addEventListener("click",()=>{M.equip(state,"");save();renderAll();});list.append(bare);
+    for(const m of M.missions){
+      const owned=state.owned.includes(m.gift),b=el("button","closet-item"+(state.equipped===m.gift?" equipped":""));b.type="button";b.disabled=!owned;
+      b.append(el("span","item-icon",owned?symbols[m.gift]:"🔒"),el("span","",m.giftName),el("small","",owned?(state.equipped===m.gift?"Indossato":"Indossa"):"Dal "+m.day+" dicembre"));
+      b.addEventListener("click",()=>{M.equip(state,m.gift);save();renderAll();feedback("Che stile, miao!");});list.append(b);
+    }
+    const store=$("shopItems");store.replaceChildren();
+    for(const item of M.shop){
+      const owned=state.owned.includes(item.id),active=state.room.includes(item.id),b=el("button","shop-item");b.type="button";b.disabled=!owned&&state.coins<item.cost;
+      b.append(el("span","item-icon",symbols[item.id]),el("span","shop-name",item.name),el("small","",owned?(active?"Rimuovi":"Metti in casa"):"◈ "+item.cost));
+      b.addEventListener("click",()=>{if(owned)M.roomToggle(state,item.id);else M.buy(state,item.id);save();renderAll();});store.append(b);
+    }
+  }
+  function renderAll(){M.tick(state);renderPet();renderMission();renderJournal();renderCloset();$("bestFish").textContent=state.bestFish+" pesciolini";$("bestMemory").textContent=state.bestMemory?"4 coppie trovate":"Nessun record";}
+  function switchTab(name){if(activeGame)closeGame();tab=name;for(const t of ["home","games","closet","journal"]){$("panel-"+t).hidden=t!==name;const b=$("tab-"+t);b.classList.toggle("active",t===name);b.setAttribute("aria-selected",String(t===name));}renderAll();}
+  for(const t of ["home","games","closet","journal"])$("tab-"+t).addEventListener("click",()=>switchTab(t));
+  let careCooldown=0;
+  function doCare(k){
+    if(Date.now()<careCooldown)return;
+    if(!M.care(state,k,selected,maxDay()))return;
+    careCooldown=Date.now()+350;save();renderAll();feedback(M.actions[k].msg,k);
+    if(M.progress(state,selected).complete&&!state.claimed.includes(selected))$("claim").focus({preventScroll:true});
+  }
+  for(const k of ["feed","cuddle","clean","nap"])$("care-"+k).addEventListener("click",()=>doCare(k));
+  $("petTouch").addEventListener("click",()=>doCare("cuddle"));
+  $("claim").addEventListener("click",()=>{if(!M.claim(state,selected,maxDay()))return;save();renderAll();feedback("Un regalo tutto mio! Miao!","gift");$("rewardToast").textContent="🎁 "+M.mission(selected).giftName+" sbloccato! +10 ◈";$("rewardToast").hidden=false;clearTimeout($("rewardToast")._timer);$("rewardToast")._timer=setTimeout(()=>$("rewardToast").hidden=true,3500);});
+  $("nameForm").addEventListener("submit",e=>{e.preventDefault();const n=$("nameInput").value.trim().slice(0,20);if(n){state.name=n;save();renderPet();feedback("Miao! Mi piace il mio nome!");}});
+  function closeGame(){if(activeGame){activeGame.cleanup();activeGame=null;}$("gameBox").hidden=true;$("gameArea").replaceChildren();$("gameResult").textContent="";}
+  $("closeGame").addEventListener("click",closeGame);
+  function openGame(title,description){
+    closeGame();$("gameTitle").textContent=title;$("gameDesc").textContent=description;$("gameBox").hidden=false;$("gameBox").scrollIntoView({block:"nearest"});
+  }
+  function award(k,score,missionDay){
+    const ok=M.care(state,k,missionDay,maxDay(),Date.now(),score);if(ok){save();renderAll();$("gameResult").textContent="Vittoria! +5 ◈, +8 XP e missione aggiornata.";}else $("gameResult").textContent="Riprova: manca poco!";
+    return ok;
+  }
+  function startFish(){
+    openGame("Pesca miao","Tocca il pesciolino che appare nel laghetto. Hai 15 secondi: prendine almeno 6!");
+    const area=$("gameArea"),hud=el("div","mini-hud"),points=el("strong","","0 / 6"),clock=el("span","","15 s"),pond=el("div","pond");hud.append(points,clock);area.append(hud,pond);
+    const fish=el("button","fish-target","🐟");fish.type="button";fish.setAttribute("aria-label","Pesciolino da prendere");pond.append(fish);
+    let score=0,ended=false,deadline=Date.now()+15000,timer,loc=0,last=-1;const missionDay=selected;
+    const positions=[[18,20],[72,28],[45,65],[79,72],[23,72],[51,23],[12,47],[86,42],[45,42]];
+    function move(){let next;do{next=Math.floor(Math.random()*positions.length);}while(next===last);last=next;const p=positions[next];fish.style.left=p[0]+"%";fish.style.top=p[1]+"%";}
+    function finish(){if(ended)return;ended=true;clearInterval(timer);fish.disabled=true;fish.hidden=true;clock.textContent="0 s";points.textContent=score+" pesciolini";award("play",score,missionDay);const b=el("button","primary","Gioca ancora");b.addEventListener("click",startFish);area.append(b);}
+    fish.addEventListener("click",()=>{if(ended||Date.now()>=deadline){finish();return;}score++;points.textContent=score+" / 6";move();});
+    timer=setInterval(()=>{const ms=deadline-Date.now();clock.textContent=Math.max(0,Math.ceil(ms/1000))+" s";if(ms<=0)finish();},100);
+    activeGame={cleanup(){ended=true;clearInterval(timer);}};move();
+  }
+  function startMemory(){
+    openGame("Memory dei gattini","Scopri le quattro coppie di simboli. Completa il mazzo per vincere!");
+    const area=$("gameArea"),hud=el("div","mini-hud"),points=el("strong","","0 / 4 coppie"),moves=el("span","","0 tentativi"),board=el("div","memory-grid");hud.append(points,moves);area.append(hud,board);
+    const deck=["🐟","♡","✦","☾","🐟","♡","✦","☾"];for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+    let first=null,lock=false,found=0,tries=0,timer=0,ended=false;const missionDay=selected,cards=[];
+    function flip(i){if(ended||lock||cards[i].disabled||first===i)return;const b=cards[i];b.textContent=deck[i];b.classList.add("flipped");if(first===null){first=i;return;}tries++;moves.textContent=tries+" tentativi";const j=first;first=null;lock=true;if(deck[i]===deck[j]){cards[i].disabled=cards[j].disabled=true;cards[i].classList.add("matched");cards[j].classList.add("matched");found++;points.textContent=found+" / 4 coppie";lock=false;if(found===4){ended=true;award("memory",4,missionDay);const r=el("button","primary","Gioca ancora");r.addEventListener("click",startMemory);area.append(r);}}else timer=setTimeout(()=>{for(const n of [i,j]){cards[n].textContent="?";cards[n].classList.remove("flipped");}lock=false;},650);}
+    for(let i=0;i<deck.length;i++){const b=el("button","memory-card","?");b.type="button";b.setAttribute("aria-label","Carta "+(i+1));b.addEventListener("click",()=>flip(i));cards.push(b);board.append(b);}
+    activeGame={cleanup(){ended=true;clearTimeout(timer);}};
+  }
+  $("fishGame").addEventListener("click",startFish);$("memoryGame").addEventListener("click",startMemory);
+  $("quickPlay").addEventListener("click",()=>{switchTab("games");startFish();});
+  $("quickMemory").addEventListener("click",()=>{switchTab("games");startMemory();});
+  M.tick(state);save();renderAll();
+  let lastDay=today().day;
+  setInterval(()=>{M.tick(state);if(today().day!==lastDay){lastDay=today().day;selected=Math.max(12,lastDay);renderAll();}else renderPet();save();},60000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){try{const raw=localStorage.getItem(key);if(raw)state=M.normalize(JSON.parse(raw));}catch(e){}M.tick(state);renderAll();save();}});
+  window.addEventListener("pagehide",()=>{M.tick(state);save();if(activeGame)activeGame.cleanup();});
+}
+
+runMiaogotchi();</script></body></html>

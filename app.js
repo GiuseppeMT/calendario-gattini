@@ -16,7 +16,8 @@ const surprises = [
   { day: 10, title: "Gratta & Miao", body: "", scratch: true },
   { day: 11, title: "Super Miao Bros", body: "", miao: true },
   { day: 12, title: "Miaogotchi", body: "", pet: true },
-  ...Array.from({ length: 11 }, (_, i) => ({ day: i + 13, title: `Sorpresa del ${i + 13} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
+  { day: 13, title: "Un puzzle di noi", body: "", puzzle: "assets/puzzle-13.jpg" },
+  ...Array.from({ length: 10 }, (_, i) => ({ day: i + 14, title: `Sorpresa del ${i + 13} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
   { day: 24, title: "Il regalo più bello", body: "Siamo arrivati alla vigilia. Questa è la casella finale: qui potrai inserire una lettera speciale, un video o l’indizio per il regalo vero.\n\nContenuto provvisorio, pronto per diventare il vostro finale. ♡", finale: true }
 ];
 
@@ -309,6 +310,51 @@ function mountMiaogotchi(host) {
   host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
 }
 
+function renderPhotoPuzzle(host, src) {
+  const COLS=4, ROWS=3, N=COLS*ROWS, DONE_KEY=(PREVIEW?"preview-":"")+"puzzle-13-done";
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+  const wrap=el("section","puzzle13");
+  const intro=el("p","puzzle13-intro","Tocca due tessere per scambiarle e rimetti insieme la nostra foto.");
+  const board=el("div","puzzle13-board");board.style.setProperty("--cols",COLS);board.style.setProperty("--rows",ROWS);
+  const peek=el("img","puzzle13-peek");peek.src=src;peek.alt="";peek.hidden=true;
+  const bar=el("div","puzzle13-bar");
+  const moves=el("span","puzzle13-moves","0 mosse");moves.setAttribute("role","status");
+  const peekBtn=el("button","puzzle13-btn","👀 Sbircia");peekBtn.type="button";
+  const mixBtn=el("button","puzzle13-btn","↻ Mescola");mixBtn.type="button";
+  bar.append(moves,peekBtn,mixBtn);
+  const done=el("div","puzzle13-done");done.hidden=true;
+  done.append(el("p","puzzle13-done-title","Eccoci ♡"),el("p","puzzle13-done-copy","Hai rimesso insieme il nostro tramonto nel deserto."));
+  const again=el("button","puzzle13-btn","Rifallo da capo");again.type="button";done.append(again);
+  const hearts=el("div","puzzle13-hearts");hearts.setAttribute("aria-hidden","true");
+  wrap.append(intro,board,bar,done,hearts);board.append(peek);host.replaceChildren(wrap);
+  let order=[],sel=null,count=0,solved=false;
+  const tiles=[];
+  for(let i=0;i<N;i++){const t=el("button","puzzle13-tile");t.type="button";const c=i%COLS,r=Math.floor(i/COLS);
+    t.style.backgroundImage=`url("${src}")`;t.style.backgroundPosition=`${c/(COLS-1)*100}% ${r/(ROWS-1)*100}%`;
+    t.dataset.piece=i;t.addEventListener("click",()=>tap(t));tiles.push(t);}
+  function place(){order.forEach((piece,pos)=>{const t=tiles[piece];t.style.order=pos;t.setAttribute("aria-label",`Tessera ${pos+1}`);t.classList.toggle("ok",piece===pos&&!solved);});}
+  function shuffle(){do{order=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}while(order.filter((p,i)=>p===i).length>1);
+    solved=false;count=0;sel=null;moves.textContent="0 mosse";board.classList.remove("solved");done.hidden=true;bar.hidden=false;intro.hidden=false;tiles.forEach(t=>{t.classList.remove("sel");t.disabled=false;});place();}
+  function tap(t){if(solved)return;const piece=+t.dataset.piece;
+    if(sel===null){sel=piece;t.classList.add("sel");return;}
+    if(sel===piece){t.classList.remove("sel");sel=null;return;}
+    const a=order.indexOf(sel),b=order.indexOf(piece);[order[a],order[b]]=[order[b],order[a]];
+    tiles[sel].classList.remove("sel");sel=null;count++;moves.textContent=count+(count===1?" mossa":" mosse");place();
+    try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}
+    if(order.every((p,i)=>p===i))win(true);}
+  function win(animate){solved=true;place();board.classList.add("solved");tiles.forEach(t=>t.disabled=true);bar.hidden=true;intro.hidden=true;
+    setTimeout(()=>{done.hidden=false;},animate?700:0);try{localStorage.setItem(DONE_KEY,"1");}catch(_){}
+    if(animate){hearts.replaceChildren();for(let i=0;i<18;i++){const h=el("span","",["♡","♥","✦"][i%3]);h.style.left=(Math.random()*100)+"%";h.style.animationDelay=(Math.random()*1.2)+"s";h.style.fontSize=(14+Math.random()*16)+"px";hearts.append(h);}
+      try{celebrate();}catch(_){}try{navigator.vibrate&&navigator.vibrate([20,40,20]);}catch(_){}}}
+  const showPeek=on=>{peek.hidden=!on;};
+  peekBtn.addEventListener("pointerdown",()=>showPeek(true));["pointerup","pointerleave","pointercancel"].forEach(ev=>peekBtn.addEventListener(ev,()=>showPeek(false)));
+  peekBtn.addEventListener("click",()=>{showPeek(true);setTimeout(()=>showPeek(false),1400);});
+  mixBtn.addEventListener("click",shuffle);again.addEventListener("click",shuffle);
+  board.append(...tiles);
+  let already=false;try{already=localStorage.getItem(DONE_KEY)==="1";}catch(_){}
+  if(already){order=[...Array(N).keys()];win(false);}else shuffle();
+}
+
 function openSurprise(day) {
   day = Number(day);
   const item = surprises.find(x => x.day === day);
@@ -321,6 +367,7 @@ function openSurprise(day) {
   if (item.quiz) renderGattiniQuiz(document.querySelector("#surpriseBody"));
   if (item.wrapCover) renderWrappedCover(document.querySelector("#surpriseBody"), item.wrapCover);
   if (item.scratch) renderGoldenTicket(document.querySelector("#surpriseBody"));
+  if (item.puzzle) renderPhotoPuzzle(document.querySelector("#surpriseBody"), item.puzzle);
   dialog.classList.toggle("miao-dialog", day === 11);
   if (day === 11) mountMiaoGame(document.querySelector("#surpriseBody"));
   dialog.classList.toggle("miaogotchi-dialog", day === 12);

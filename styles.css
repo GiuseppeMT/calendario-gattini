@@ -237,3 +237,27 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 .miaogotchi-frame{display:block;width:100%;height:100%;min-height:0;border:0;background:#f1cbb9}
 .miaogotchi-fallback{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:8px;z-index:5;margin:0;color:#fde3d6;font:600 10px/1.1 system-ui;text-decoration:underline;transform:translateY(-34px)}
 .miaogotchi-dialog #surprisePhoto[hidden],.miaogotchi-dialog .seal-button[hidden]{display:none!important}
+
+/* Puzzle del 13 dicembre */
+.puzzle13{position:relative;text-align:center;white-space:normal;line-height:1.4}
+.puzzle13-intro{margin:0 0 .8rem;font-size:.95rem;color:#5a3a33}
+.puzzle13-board{position:relative;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:3px;padding:6px;margin:0 auto;max-width:30rem;background:#6b2028;border-radius:.4rem;box-shadow:0 .5rem 1.2rem #34231d55;transition:gap .6s ease,padding .6s ease}
+.puzzle13-tile{aspect-ratio:1;padding:0;border:0;border-radius:3px;background-size:calc(var(--cols)*100%) calc(var(--rows)*100%);background-repeat:no-repeat;cursor:pointer;touch-action:manipulation;transition:transform .18s ease,box-shadow .18s ease,border-radius .6s ease,filter .3s ease;box-shadow:inset 0 0 0 1px #ffffff30}
+.puzzle13-tile.sel{transform:scale(.9);box-shadow:0 0 0 3px #f4cf62,0 0 14px #f4cf62aa;z-index:2;position:relative}
+.puzzle13-tile:disabled{cursor:default;opacity:1}
+.puzzle13-board.solved{gap:0;padding:0;background:transparent;box-shadow:0 .6rem 1.6rem #34231d66}
+.puzzle13-board.solved .puzzle13-tile{border-radius:0;box-shadow:none}
+.puzzle13-board.solved .puzzle13-tile:first-of-type{border-top-left-radius:.4rem}
+.puzzle13-peek{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:3px;z-index:5;pointer-events:none;box-shadow:0 0 0 2px #f4cf62}
+.puzzle13-bar{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:.85rem 0 .2rem}
+.puzzle13-moves{font:600 .8rem system-ui,sans-serif;letter-spacing:.06em;color:#6b2028;margin-right:.3rem}
+.puzzle13-btn{font:600 .82rem Georgia,serif;color:#6b2028;background:#fff7ea;border:1px solid #b4905f;border-radius:999px;padding:.45rem .9rem;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.puzzle13-btn:active{transform:translateY(1px)}
+.puzzle13-done{margin-top:1rem;animation:puzzle13In .6s ease}
+.puzzle13-done-title{margin:0;font:italic 2rem/1.1 Georgia,serif;color:#6b2028}
+.puzzle13-done-copy{margin:.35rem 0 .8rem;color:#5a3a33}
+@keyframes puzzle13In{from{opacity:0;transform:translateY(8px)}}
+.puzzle13-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.puzzle13-hearts span{position:absolute;bottom:-20px;color:#c7464f;animation:puzzle13Float 2.4s ease-out forwards;opacity:0}
+@keyframes puzzle13Float{10%{opacity:1}100%{transform:translateY(-420px) rotate(20deg);opacity:0}}
+.puzzle13 [hidden]{display:none!important}

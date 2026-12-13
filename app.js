@@ -323,10 +323,13 @@ function renderPhotoPuzzle(host, src) {
   const mixBtn=el("button","puzzle13-btn","↻ Mescola");mixBtn.type="button";
   bar.append(moves,peekBtn,mixBtn);
   const done=el("div","puzzle13-done");done.hidden=true;
-  done.append(el("p","puzzle13-done-title","Eccoci ♡"),el("p","puzzle13-done-copy","Hai rimesso insieme il nostro tramonto nel deserto."));
+  const doneTitle=el("p","puzzle13-done-title");[..."Eccoci ♡"].forEach((ch,i)=>{const sp=el("span",ch===" "?"sp":"",ch);sp.style.animationDelay=(i*.07)+"s";doneTitle.append(sp);});
+  done.append(doneTitle,el("p","puzzle13-done-copy","Hai rimesso insieme il nostro tramonto nel deserto."));
   const again=el("button","puzzle13-btn","Rifallo da capo");again.type="button";done.append(again);
   const hearts=el("div","puzzle13-hearts");hearts.setAttribute("aria-hidden","true");
-  wrap.append(intro,board,bar,done,hearts);board.append(peek);host.replaceChildren(wrap);
+  const burst=el("div","puzzle13-burst");burst.setAttribute("aria-hidden","true");
+  const bigHeart=el("div","puzzle13-bigheart","♥");bigHeart.setAttribute("aria-hidden","true");
+  wrap.append(intro,board,bar,done,hearts,burst);board.append(peek);host.replaceChildren(wrap);
   let order=[],sel=null,count=0,solved=false;
   const tiles=[];
   for(let i=0;i<N;i++){const t=el("button","puzzle13-tile");t.type="button";const c=i%COLS,r=Math.floor(i/COLS);
@@ -343,9 +346,23 @@ function renderPhotoPuzzle(host, src) {
     try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}
     if(order.every((p,i)=>p===i))win(true);}
   function win(animate){solved=true;place();board.classList.add("solved");tiles.forEach(t=>t.disabled=true);bar.hidden=true;intro.hidden=true;
-    setTimeout(()=>{done.hidden=false;},animate?700:0);try{localStorage.setItem(DONE_KEY,"1");}catch(_){}
+    setTimeout(()=>{done.hidden=false;},animate?1500:0);
+    if(animate)setTimeout(()=>party(),650);try{localStorage.setItem(DONE_KEY,"1");}catch(_){}
     if(animate){hearts.replaceChildren();for(let i=0;i<18;i++){const h=el("span","",["♡","♥","✦"][i%3]);h.style.left=(Math.random()*100)+"%";h.style.animationDelay=(Math.random()*1.2)+"s";h.style.fontSize=(14+Math.random()*16)+"px";hearts.append(h);}
       try{celebrate();}catch(_){}try{navigator.vibrate&&navigator.vibrate([20,40,20]);}catch(_){}}}
+  function party(){
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    board.classList.remove("celebrating");void board.offsetWidth;board.classList.add("celebrating");
+    board.append(bigHeart);bigHeart.classList.remove("go");void bigHeart.offsetWidth;bigHeart.classList.add("go");
+    burst.style.top=(board.offsetTop+board.offsetHeight/2)+"px";burst.replaceChildren();
+    const cols=["#c7464f","#f4cf62","#e9a0b4","#7fb3e6","#6b2028","#fff3c4"];
+    for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,d=90+Math.random()*170,kind=i%3;
+      const pc=el("span",kind===0?"heart":kind===1?"star":"bit",kind===0?"♥":kind===1?"✦":"");
+      pc.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");pc.style.setProperty("--dy",(Math.sin(a)*d*.8-40).toFixed(0)+"px");
+      pc.style.setProperty("--rot",((Math.random()*2-1)*540).toFixed(0)+"deg");pc.style.color=cols[i%cols.length];if(kind===2)pc.style.background=cols[i%cols.length];
+      pc.style.animationDelay=(Math.random()*.15).toFixed(2)+"s";pc.style.fontSize=(14+Math.random()*14).toFixed(0)+"px";burst.append(pc);}
+    setTimeout(()=>{burst.replaceChildren();board.classList.remove("celebrating");},2600);
+  }
   const showPeek=on=>{peek.hidden=!on;};
   peekBtn.addEventListener("pointerdown",()=>showPeek(true));["pointerup","pointerleave","pointercancel"].forEach(ev=>peekBtn.addEventListener(ev,()=>showPeek(false)));
   peekBtn.addEventListener("click",()=>{showPeek(true);setTimeout(()=>showPeek(false),1400);});

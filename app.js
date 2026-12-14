@@ -17,7 +17,8 @@ const surprises = [
   { day: 11, title: "Super Miao Bros", body: "", miao: true },
   { day: 12, title: "Miaogotchi", body: "", pet: true },
   { day: 13, title: "Un puzzle di noi", body: "", puzzle: "assets/puzzle-13.jpg" },
-  ...Array.from({ length: 10 }, (_, i) => ({ day: i + 14, title: `Sorpresa del ${i + 13} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
+  { day: 14, title: "Il mistero del gattino scomparso", body: "", escape: true },
+  ...Array.from({ length: 9 }, (_, i) => ({ day: i + 15, title: `Sorpresa del ${i + 14} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
   { day: 24, title: "Il regalo più bello", body: "Siamo arrivati alla vigilia. Questa è la casella finale: qui potrai inserire una lettera speciale, un video o l’indizio per il regalo vero.\n\nContenuto provvisorio, pronto per diventare il vostro finale. ♡", finale: true }
 ];
 
@@ -310,6 +311,15 @@ function mountMiaogotchi(host) {
   host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
 }
 
+function mountEscapeRoom(host) {
+  const box=document.createElement("section");box.className="miaogotchi-embed";
+  const frame=document.createElement("iframe");frame.className="miaogotchi-frame";frame.title="Il mistero del gattino scomparso — escape room";
+  frame.src="escape-14.html?embed=1&v=20261214-case1"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
+  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href=frame.src;fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Apri in una pagina ↗";
+  box.append(frame,fallback);host.replaceChildren(box);
+  host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
+}
+
 function renderPhotoPuzzle(host, src) {
   const COLS=4, ROWS=3, N=COLS*ROWS, DONE_KEY=(PREVIEW?"preview-":"")+"puzzle-13-done";
   const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
@@ -387,9 +397,11 @@ function openSurprise(day) {
   if (item.puzzle) renderPhotoPuzzle(document.querySelector("#surpriseBody"), item.puzzle);
   dialog.classList.toggle("miao-dialog", day === 11);
   if (day === 11) mountMiaoGame(document.querySelector("#surpriseBody"));
-  dialog.classList.toggle("miaogotchi-dialog", day === 12);
+  dialog.classList.toggle("miaogotchi-dialog", day === 12 || day === 14);
+  dialog.classList.toggle("escape-dialog", day === 14);
+  if (day === 14) mountEscapeRoom(document.querySelector("#surpriseBody"));
   if (day === 12) mountMiaogotchi(document.querySelector("#surpriseBody"));
-  document.querySelector("#surpriseContent .seal-button").hidden = Boolean(item.wrapCover || day === 11 || day === 12);
+  document.querySelector("#surpriseContent .seal-button").hidden = Boolean(item.wrapCover || day === 11 || day === 12 || day === 14);
   const photo = document.querySelector("#surprisePhoto");
   photo.hidden = !item.photo;
   photo.alt = item.photoAlt || "Due persone con cappellini di Natale davanti a un tramonto nel deserto";
@@ -397,9 +409,9 @@ function openSurprise(day) {
   else photo.removeAttribute("src");
   const gift = document.querySelector("#giftAnimation");
   const content = document.querySelector("#surpriseContent");
-  gift.hidden = day === 11 || day === 12; content.hidden = day !== 11 && day !== 12;
+  gift.hidden = day === 11 || day === 12 || day === 14; content.hidden = day !== 11 && day !== 12 && day !== 14;
   dialog.showModal();
-  if (day !== 11 && day !== 12) {
+  if (day !== 11 && day !== 12 && day !== 14) {
     setTimeout(() => { gift.hidden = true; content.hidden = false; if (item.finale) celebrate(); }, 1450);
   }
   try { playChime(item.finale); } catch (_) {}

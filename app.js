@@ -314,8 +314,8 @@ function mountMiaogotchi(host) {
 function mountTheatre(host) {
   const box=document.createElement("section");box.className="miaogotchi-embed";
   const frame=document.createElement("iframe");frame.className="miaogotchi-frame";frame.title="I gattini al San Carlo — Lo Schiaccianoci";
-  frame.src="san-carlo-22.html?embed=1&v=20261222-teatro1"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
-  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href="san-carlo-22.html?v=20261222-teatro1"+(PREVIEW?"&preview=1":"");fallback.target="_blank";fallback.rel="noopener";fallback.textContent="↗";fallback.setAttribute("aria-label","Apri in una pagina");
+  frame.src="san-carlo-22.html?embed=1&v=20261222-stampa2"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
+  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href="san-carlo-22.html?v=20261222-stampa2"+(PREVIEW?"&preview=1":"");fallback.target="_blank";fallback.rel="noopener";fallback.textContent="↗";fallback.setAttribute("aria-label","Apri in una pagina");
   box.append(frame,fallback);host.replaceChildren(box);
   host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
 }

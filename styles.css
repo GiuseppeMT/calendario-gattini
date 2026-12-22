@@ -284,3 +284,6 @@ footer { position:relative; z-index:3; padding:1rem 1rem 2rem; text-align:center
 
 /* Escape room — 14 dicembre */
 .paper-dialog.escape-dialog{width:min(100vw,820px);background:#152421;color:#f6e5c4}.escape-dialog #surpriseTitle{background:#172d2a;color:#e8c78b;font-size:clamp(.65rem,2.4vw,.95rem);padding-left:42px;padding-right:42px}.escape-dialog .dialog-close{background:#293e35;color:#f6e5c4;border-color:#a88b58}.escape-dialog .miaogotchi-frame{background:#152421}.escape-dialog .miaogotchi-fallback{color:#e4bd76;font-size:9px;max-width:38px;line-height:1;top:3px;white-space:normal}
+
+/* Serata al San Carlo — 22 dicembre */
+.paper-dialog.theatre-dialog{width:min(100vw,560px);background:#391416;color:#f6e5c4}.theatre-dialog #surpriseTitle{background:#45191f;color:#e8c78b;font-size:clamp(.75rem,2.7vw,1rem);padding-left:42px;padding-right:42px}.theatre-dialog .dialog-close{background:#6b2b31;color:#f6e5c4;border-color:#c49b67}.theatre-dialog .miaogotchi-frame{background:#391416}.theatre-dialog .miaogotchi-fallback{color:#e4bd76;top:-30px;transform:none;font-size:17px;line-height:27px;left:9px;text-decoration:none}

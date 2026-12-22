@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#391416"><title>Lo Schiaccianoci · I gattini al San Carlo</title>
+<style>
+:root{color-scheme:dark;--gold:#e4c185;--cream:#f6e8cb;--red:#56191f;--shadow:#170a0b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{min-height:100%;background:#391416}body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 5%,#813d31 0,#481b1f 48%,#230d14 100%);min-height:100dvh}
+button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #fff3cc;outline-offset:4px}
+main{width:min(100%,520px);margin:auto;text-align:center;padding:17px 17px max(19px,env(safe-area-inset-bottom))}
+.back{display:inline-block;font:12px system-ui;letter-spacing:.02em;opacity:.8;text-decoration:none;margin:0 0 16px}.embed .back{display:none}
+header{margin:4px 0 14px}.date{font:600 10px/1.5 system-ui;letter-spacing:.23em;text-transform:uppercase;color:#ead3a0;margin:0 0 7px}
+h1{font-size:clamp(35px,8.5vw,47px);font-weight:400;line-height:1;margin:0;letter-spacing:-.05em;text-shadow:0 2px 6px #260d12}
+.theatre{font-size:14px;letter-spacing:.08em;margin:8px 0 0;color:#e9c58f;font-style:italic}
+.stage{position:relative;width:min(100%,410px,calc((100dvh - 185px)*.8));min-width:min(100%,252px);margin:auto;aspect-ratio:4/5;padding:6px;border:1px solid #d5aa68;border-radius:4px;background:linear-gradient(145deg,#885d37,#c39a5d,#674020);box-shadow:0 0 0 3px #37151b,0 0 0 4px #b58b4f80,0 12px 40px #170810a0;overflow:hidden;isolation:isolate}
+.stage-inner{position:relative;width:100%;height:100%;overflow:hidden;border:1px solid #b78a50;background:#260c14}
+.art{width:100%;height:100%;object-fit:cover;display:block}
+.curtain{position:absolute;inset:0;overflow:hidden;z-index:3;pointer-events:none;transition:opacity .2s .95s}
+.veil{height:100%;width:50.5%;position:absolute;top:0;background:linear-gradient(90deg,#310910 0,#6f1725 7%,#ab3746 13%,#681523 23%,#360913 29%,#8c2330 37%,#a13240 46%,#551321 57%,#3e0a13 64%,#8a2330 74%,#b54049 82%,#5f1421 94%,#310b13 100%);box-shadow:inset 0 0 32px #26071199;transition:transform 1.24s cubic-bezier(.68,.02,.22,.99)}
+.veil:after{content:"";position:absolute;left:0;right:0;height:13px;border-top:1px solid #d7ad6c;border-bottom:1px solid #b78a4c;bottom:2px;background:repeating-linear-gradient(90deg,#aa7839 0 1px,#e6bd77 1px 3px,#775128 3px 4px);opacity:.88}
+.left{left:0;transform-origin:left center;border-right:2px solid #edc18145}.right{right:0;transform-origin:right center;border-left:2px solid #edc18145}
+.valance{position:absolute;z-index:4;top:0;left:-3%;width:106%;height:38px;background:radial-gradient(ellipse at 50% 0,#bf4851,#771f30 66%,#45111e);clip-path:polygon(0 0,100% 0,100% 53%,93% 73%,85% 85%,77% 73%,65% 58%,50% 100%,35% 58%,23% 73%,15% 85%,7% 73%,0 53%);box-shadow:0 5px 8px #17030a77;transition:transform .7s ease}
+.ornament{position:absolute;z-index:5;left:50%;top:9px;transform:translateX(-50%);color:#e2af6c;text-shadow:0 2px 5px #34121a;font-size:23px}
+.revealButton{position:absolute;z-index:6;left:50%;top:62%;transform:translate(-50%,-50%);border:1px solid #e8c27d;border-radius:2px;background:linear-gradient(145deg,#f5e1b4,#dfbb7d);color:#56211f;padding:12px 22px;box-shadow:0 5px 25px #20050bb0;white-space:nowrap;letter-spacing:.03em;font-size:16px;transition:opacity .2s}
+.curtain-note{position:absolute;z-index:5;top:43%;width:100%;text-align:center;color:#fff4d8;font-size:20px;letter-spacing:.02em;text-shadow:0 2px 10px #20030a;margin:0;transition:opacity .25s;font-style:italic}
+.stage.open .left{transform:translateX(-105%)}.stage.open .right{transform:translateX(105%)}.stage.open .revealButton,.stage.open .curtain-note{opacity:0;pointer-events:none}.stage.open .curtain{opacity:0}.stage.open .valance{transform:translateY(-110%)}.stage.open .ornament{opacity:0;transition:opacity .2s}
+.stage.instant *{transition:none!important}
+.footer{margin:14px auto 0;max-width:390px}.dedication{font-size:17px;line-height:1.4;margin:0;color:#f8e6c6;font-style:italic;animation:show .55s both}.small{margin:8px 0 0;color:#d9b78c;font:500 10px/1.5 system-ui;letter-spacing:.11em;text-transform:uppercase}
+.replay{border:0;background:transparent;color:#e1c49b;margin:10px 0 0;padding:7px 12px;font:12px system-ui;text-decoration:underline;text-underline-offset:3px}
+@keyframes show{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media (max-height:680px){main{padding-top:10px}.stage{width:min(100%,calc((100dvh - 155px)*.8));min-width:min(100%,220px)}header{margin-bottom:10px}.date{margin-bottom:4px}h1{font-size:34px}.footer{margin-top:11px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Torna al calendario</a>
+<header><p class="date">22 dicembre · 2026</p><h1>Lo Schiaccianoci</h1><p class="theatre">Teatro di San Carlo · Napoli</p></header>
+<section class="stage" id="stage" aria-label="I gattini allo Schiaccianoci">
+<div class="stage-inner">
+<img class="art" src="assets/san-carlo-22.webp" alt="Due gattini vicini in un palco del Teatro di San Carlo, guardano un balletto dello Schiaccianoci sotto le luci calde del teatro">
+<div class="curtain" aria-hidden="true"><div class="veil left"></div><div class="veil right"></div><div class="valance"></div><span class="ornament">✦</span></div>
+<p class="curtain-note" id="curtainNote" aria-hidden="true">Una serata speciale…</p>
+<button class="revealButton" id="reveal">Alza il sipario</button>
+</div></section>
+<div class="footer" id="footer" aria-live="polite" hidden>
+<p class="dedication">Stasera i gattini vanno a teatro. ♡</p>
+<p class="small">Un posto in prima fila nel mio cuore</p>
+<button class="replay" id="replay">Rivedi il sipario</button>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),params=new URLSearchParams(location.search);
+if(params.has('embed'))document.body.classList.add('embed');
+if(params.get('preview')==='1')$('.back').href='index.html?preview=1';
+const key=(params.get('preview')==='1'?'preview-':'')+'san-carlo-22-seen';const stage=$('#stage'),reveal=$('#reveal'),footer=$('#footer');let timer;
+function show(instant){clearTimeout(timer);stage.classList.toggle('instant',instant);stage.classList.add('open');reveal.hidden=true;$('#curtainNote').hidden=true;try{localStorage.setItem(key,'1')}catch(e){}const done=()=>{footer.hidden=false;stage.classList.remove('instant')};if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches)done();else timer=setTimeout(done,1250)}
+function replay(){clearTimeout(timer);footer.hidden=true;stage.classList.add('instant');stage.classList.remove('open');reveal.hidden=false;$('#curtainNote').hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('instant')));reveal.focus()}
+reveal.addEventListener('click',()=>show(false));$('#replay').addEventListener('click',replay);
+let seen=false;try{seen=localStorage.getItem(key)==='1'}catch(e){}if(seen)show(true);
+</script>
+</body></html>

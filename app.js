@@ -18,7 +18,7 @@ const surprises = [
   { day: 12, title: "Miaogotchi", body: "", pet: true },
   { day: 13, title: "Un puzzle di noi", body: "", puzzle: "assets/puzzle-13.jpg" },
   { day: 14, title: "Il mistero del gattino scomparso", body: "", escape: true },
-  ...Array.from({ length: 9 }, (_, i) => i + 15 === 22 ? ({ day: 22, title: "Il mondo dei gattini", body: "", atlas: true }) : ({ day: i + 15, title: `Sorpresa del ${i + 14} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
+  ...Array.from({ length: 9 }, (_, i) => i + 15 === 22 ? ({ day: 22, title: "I gattini al San Carlo", body: "", theatre: true }) : i + 15 === 23 ? ({ day: 23, title: "Il mondo dei gattini", body: "", atlas: true }) : ({ day: i + 15, title: `Sorpresa del ${i + 14} dicembre`, body: "Contenuto provvisorio — sostituisci questo testo con una dedica, una foto, un buono o una piccola attività da fare insieme." })),
   { day: 24, title: "Il regalo più bello", body: "Siamo arrivati alla vigilia. Questa è la casella finale: qui potrai inserire una lettera speciale, un video o l’indizio per il regalo vero.\n\nContenuto provvisorio, pronto per diventare il vostro finale. ♡", finale: true }
 ];
 
@@ -311,11 +311,20 @@ function mountMiaogotchi(host) {
   host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
 }
 
+function mountTheatre(host) {
+  const box=document.createElement("section");box.className="miaogotchi-embed";
+  const frame=document.createElement("iframe");frame.className="miaogotchi-frame";frame.title="I gattini al San Carlo — Lo Schiaccianoci";
+  frame.src="san-carlo-22.html?embed=1&v=20261222-teatro1"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
+  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href="san-carlo-22.html?v=20261222-teatro1"+(PREVIEW?"&preview=1":"");fallback.target="_blank";fallback.rel="noopener";fallback.textContent="↗";fallback.setAttribute("aria-label","Apri in una pagina");
+  box.append(frame,fallback);host.replaceChildren(box);
+  host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
+}
+
 function mountAtlas(host) {
   const box=document.createElement("section");box.className="miaogotchi-embed";
   const frame=document.createElement("iframe");frame.className="miaogotchi-frame";frame.title="Il mondo dei gattini — atlante dei viaggi";
-  frame.src="atlante-22.html?embed=1&v=20261222-atlas1"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
-  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href="atlante-22.html?v=20261222-atlas1"+(PREVIEW?"&preview=1":"");fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Apri in una pagina ↗";
+  frame.src="atlante-22.html?embed=1&v=20261223-atlas2"+(PREVIEW?"&preview=1":"");frame.setAttribute("scrolling","auto");
+  const fallback=document.createElement("a");fallback.className="miaogotchi-fallback";fallback.href="atlante-22.html?v=20261223-atlas2"+(PREVIEW?"&preview=1":"");fallback.target="_blank";fallback.rel="noopener";fallback.textContent="Apri in una pagina ↗";
   box.append(frame,fallback);host.replaceChildren(box);
   host.closest("dialog")?.addEventListener("close",()=>frame.remove(),{once:true});
 }
@@ -406,12 +415,14 @@ function openSurprise(day) {
   if (item.puzzle) renderPhotoPuzzle(document.querySelector("#surpriseBody"), item.puzzle);
   dialog.classList.toggle("miao-dialog", day === 11);
   if (day === 11) mountMiaoGame(document.querySelector("#surpriseBody"));
-  dialog.classList.toggle("miaogotchi-dialog", day === 12 || day === 14 || day === 22);
-  dialog.classList.toggle("escape-dialog", day === 14 || day === 22);
+  dialog.classList.toggle("miaogotchi-dialog", day === 12 || day === 14 || day === 22 || day === 23);
+  dialog.classList.toggle("escape-dialog", day === 14 || day === 23);
+  dialog.classList.toggle("theatre-dialog", day === 22);
   if (day === 14) mountEscapeRoom(document.querySelector("#surpriseBody"));
-  if (day === 22) mountAtlas(document.querySelector("#surpriseBody"));
+  if (day === 22) mountTheatre(document.querySelector("#surpriseBody"));
+  if (day === 23) mountAtlas(document.querySelector("#surpriseBody"));
   if (day === 12) mountMiaogotchi(document.querySelector("#surpriseBody"));
-  document.querySelector("#surpriseContent .seal-button").hidden = Boolean(item.wrapCover || day === 11 || day === 12 || day === 14 || day === 22);
+  document.querySelector("#surpriseContent .seal-button").hidden = Boolean(item.wrapCover || day === 11 || day === 12 || day === 14 || day === 22 || day === 23);
   const photo = document.querySelector("#surprisePhoto");
   photo.hidden = !item.photo;
   photo.alt = item.photoAlt || "Due persone con cappellini di Natale davanti a un tramonto nel deserto";
@@ -419,9 +430,9 @@ function openSurprise(day) {
   else photo.removeAttribute("src");
   const gift = document.querySelector("#giftAnimation");
   const content = document.querySelector("#surpriseContent");
-  gift.hidden = day === 11 || day === 12 || day === 14 || day === 22; content.hidden = day !== 11 && day !== 12 && day !== 14 && day !== 22;
+  gift.hidden = day === 11 || day === 12 || day === 14 || day === 22 || day === 23; content.hidden = day !== 11 && day !== 12 && day !== 14 && day !== 22 && day !== 23;
   dialog.showModal();
-  if (day !== 11 && day !== 12 && day !== 14 && day !== 22) {
+  if (day !== 11 && day !== 12 && day !== 14 && day !== 22 && day !== 23) {
     setTimeout(() => { gift.hidden = true; content.hidden = false; if (item.finale) celebrate(); }, 1450);
   }
   try { playChime(item.finale); } catch (_) {}

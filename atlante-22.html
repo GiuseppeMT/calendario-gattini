@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#263a31"><title>Il mondo dei gattini · 22 dicembre</title>
+<meta name="theme-color" content="#263a31"><title>Il mondo dei gattini · 23 dicembre</title>
 <style>
 :root{color-scheme:light;--green:#25392f;--cream:#f5ebd6;--ink:#463b30;--muted:#84715c;--gold:#bd9755;--red:#963e3c;--paper:#fbf2df;--sea:#bac9bb}
 *{box-sizing:border-box}[hidden]{display:none!important}html{background:#263a31}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 12%,#516452 0,#263a31 55%,#1c3229 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #d5a14f;outline-offset:3px}a{color:inherit}main{max-width:620px;margin:auto;padding:16px 14px max(22px,env(safe-area-inset-bottom))}
@@ -33,7 +33,7 @@ dialog{background:#1b2923;border:0;padding:10px;max-width:96vw;max-height:91dvh;
 </head>
 <body><main>
 <a class="back" href="index.html">← Torna al calendario</a>
-<header class="head"><p class="kicker">22 dicembre · Il calendario dei gattini</p><h1>Il mondo dei gattini</h1><p class="subtitle" id="subtitle">Una valigia piena di noi, e di posti ancora da scoprire.</p></header>
+<header class="head"><p class="kicker">23 dicembre · Il calendario dei gattini</p><h1>Il mondo dei gattini</h1><p class="subtitle" id="subtitle">Una valigia piena di noi, e di posti ancora da scoprire.</p></header>
 <section id="coverSection"><div class="cover" id="cover"><img src="atlas-assets/valigia.webp" alt="Illustrazione di una valigia vintage colma di ricordi, cartoline e una lettera"><button class="cover-button" id="openAtlas">Apri la valigia ♡</button></div><p class="cover-foot">Alcuni ricordi non entrano mai davvero in una valigia.</p></section>
 <div class="book" id="book" hidden>
 <nav aria-label="Sezioni dell'atlante" role="tablist"><button class="nav" data-tab="atlas" aria-selected="true" role="tab">Atlante</button><button class="nav" data-tab="passport" aria-selected="false" role="tab">Passaporto</button><button class="nav" data-tab="letter" aria-selected="false" role="tab">Lettera <span id="letterMark"></span></button></nav>
@@ -51,6 +51,7 @@ dialog{background:#1b2923;border:0;padding:10px;max-width:96vw;max-height:91dvh;
 <dialog id="lightbox" aria-label="Fotografia ingrandita"><button id="closePhoto" aria-label="Chiudi fotografia">×</button><img id="largePhoto" src="" alt=""><p id="largeCaption"></p></dialog>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], params=new URLSearchParams(location.search);
+if(params.get('preview')!=='1'&&!params.has('embed')){const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(today<'2026-12-23')location.replace('san-carlo-22.html');}
 if(params.has('embed'))document.body.classList.add('embed');
 if(params.get('preview')==='1')$('.back').href='index.html?preview=1';
 const key=(params.get('preview')==='1'?'preview-':'')+'atlante-22-v1';let state={opened:false,seen:[],letter:false};try{const s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.seen))state={opened:!!s.opened,seen:s.seen,letter:!!s.letter}}catch(e){}
